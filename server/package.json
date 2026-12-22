@@ -1,0 +1,16 @@
+{
+  "name": "noorana-books-store",
+  "version": "1.0.0",
+  "description": "Global bilingual digital bookstore backend supporting Visa/Mastercard payments via Stripe and signed expiring downloads for books & HD posters.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "stripe": "^17.3.0"
+  }
+}

@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مكتبة نورانا | Noorana Books — كتب إلكترونية، قصص أطفال ودفاتر تلوين عالمية</title>
+  <meta name="description" content="Global bilingual digital bookstore for Arabic & international e-books, children's reading stories, and printable coloring books with HD posters and instant Visa/Mastercard download unlock." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="alternate" hreflang="ar" href="https://nooranabooks.example.com/?lang=ar" />
+  <link rel="alternate" hreflang="en" href="https://nooranabooks.example.com/?lang=en" />
+  <link rel="alternate" hreflang="x-default" href="https://nooranabooks.example.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Noorana Books | مكتبة نورانا العالمية" />
+  <meta property="og:description" content="Arabic & international e-books, children's reading stories, and printable coloring books with HD posters." />
+  <meta property="og:image" content="assets/hero-banner.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BookStore",
+    "name": "Noorana Books | مكتبة نورانا",
+    "description": "Global bilingual digital bookstore selling Arabic and international e-books, children's stories, and printable coloring books with HD posters.",
+    "currenciesAccepted": "USD, EUR, GBP, SAR, AED, DZD",
+    "paymentAccepted": "Visa, Mastercard"
+  }
+  </script>
+
+  <style>
+    :root {
+      --nb-bg: #FFFDF8;
+      --nb-surface: #FFFFFF;
+      --nb-sand: #F7F1E4;
+      --nb-ink: #13232F;
+      --nb-muted: #516370;
+      --nb-border: #E8DFCE;
+      --nb-teal: #0E7C7B;
+      --nb-teal-dark: #0A5C5B;
+      --nb-teal-soft: #E5F5F4;
+      --nb-coral: #F25C3B;
+      --nb-coral-dark: #D94626;
+      --nb-coral-soft: #FEECE7;
+      --nb-gold: #F5A623;
+      --nb-gold-soft: #FEF5E3;
+      --nb-emerald: #179E68;
+      --nb-emerald-soft: #E6F6EE;
+      --nb-berry: #D9487A;
+      --nb-berry-soft: #FDEBF2;
+    }
+    html.nb-dark {
+      --nb-bg: #0D1921;
+      --nb-surface: #142530;
+      --nb-sand: #192E3B;
+      --nb-ink: #F5F2EB;
+      --nb-muted: #A9B8C2;
+      --nb-border: #253D4C;
+      --nb-teal: #24B3AE;
+      --nb-teal-dark: #199490;
+      --nb-teal-soft: #103538;
+      --nb-coral: #FF6E4D;
+      --nb-coral-dark: #E85535;
+      --nb-coral-soft: #3B201B;
+      --nb-gold: #F8B642;
+      --nb-gold-soft: #382C14;
+      --nb-emerald: #26C184;
+      --nb-emerald-soft: #123326;
+      --nb-berry: #F06292;
+      --nb-berry-soft: #381B27;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--nb-bg);
+      color: var(--nb-ink);
+      font-family: 'Cairo', 'Tajawal', 'Segoe UI', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+      transition: background 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+    .nb-card {
+      background: var(--nb-surface);
+      border: 1px solid var(--nb-border);
+      box-shadow: 0 6px 24px -12px rgba(19, 35, 47, 0.14);
+      transition: transform 0.25s cubic-bezier(.22,.68,0,1.2), box-shadow 0.25s ease;
+    }
+    .nb-book-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 36px -14px rgba(14, 124, 123, 0.24);
+    }
+    .nb-poster-wrap img, .nb-poster-wrap svg {
+      transition: transform 0.45s cubic-bezier(.22,.68,0,1.2);
+    }
+    .nb-book-card:hover .nb-poster-wrap img,
+    .nb-book-card:hover .nb-poster-wrap svg {
+      transform: scale(1.045);
+    }
+    .nb-btn-primary {
+      background: var(--nb-coral);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px -6px rgba(242, 92, 59, 0.55);
+      transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+    .nb-btn-primary:hover { background: var(--nb-coral-dark); transform: translateY(-1px); }
+    .nb-btn-teal {
+      background: var(--nb-teal);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px -6px rgba(14, 124, 123, 0.48);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .nb-btn-teal:hover { background: var(--nb-teal-dark); transform: translateY(-1px); }
+    .nb-hero-panel {
+      background: linear-gradient(135deg, var(--nb-teal-soft) 0%, var(--nb-gold-soft) 52%, var(--nb-coral-soft) 100%);
+      border: 1px solid var(--nb-border);
+    }
+    .nb-scrollbar::-webkit-scrollbar { height: 6px; width: 6px; }
+    .nb-scrollbar::-webkit-scrollbar-thumb { background: var(--nb-border); border-radius: 99px; }
+    .nb-card-mockup {
+      background: linear-gradient(135deg, #0E7C7B 0%, #094D54 55%, #13232F 100%);
+      transition: background 0.35s ease;
+    }
+    .nb-card-mockup.is-mc {
+      background: linear-gradient(135deg, #D94626 0%, #B83148 52%, #1C2630 100%);
+    }
+    .nb-fade-in {
+      animation: nbFadeUp 0.35s ease forwards;
+    }
+    @keyframes nbFadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .nb-color-region {
+      cursor: pointer;
+      transition: fill 0.18s ease, opacity 0.18s ease;
+    }
+    .nb-color-region:hover { opacity: 0.86; }
+    .nb-toast {
+      animation: nbFadeUp 0.25s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased overflow-x-hidden">
+  <!-- Announcement Bar -->
+  <div id="announcement-bar" class="w-full text-xs font-semibold py-2 px-4 text-center" style="background: var(--nb-teal); color: #FFFFFF;">
+    <span data-i18n="promo_bar"></span>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md border-b" style="background: color-mix(in srgb, var(--nb-bg) 90%, transparent); border-color: var(--nb-border);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm" style="background: linear-gradient(135deg, var(--nb-teal), var(--nb-emerald));">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M4 5.5C4 4.67 4.67 4 5.5 4H11a2 2 0 0 1 2 2v14c0-.83-.67-1.5-1.5-1.5H5.5A1.5 1.5 0 0 1 4 17V5.5Z" fill="#FFFDF8"/>
+            <path d="M20 5.5C20 4.67 19.33 4 18.5 4H13a2 2 0 0 0-2 2v14c0-.83.67-1.5 1.5-1.5h6A1.5 1.5 0 0 0 20 17V5.5Z" fill="#FFE07A"/>
+            <circle cx="17" cy="9" r="1.6" fill="#F25C3B"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight" data-i18n="brand_name">مكتبة نورانا</div>
+          <div class="text-[11px] font-medium" style="color: var(--nb-muted);" data-i18n="brand_sub">كتب عالمية • قصص • تلوين</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-bold" style="color: var(--nb-muted);">
+        <a href="#catalog" onclick="setCategory('all')" class="hover:opacity-80 transition" style="color: var(--nb-ink);" data-i18n="nav_catalog">المكتبة</a>
+        <a href="#catalog" onclick="setCategory('ebooks')" class="hover:opacity-80 transition" data-i18n="nav_ebooks">الكتب الإلكترونية</a>
+        <a href="#catalog" onclick="setCategory('stories')" class="hover:opacity-80 transition" data-i18n="nav_stories">قصص الأطفال</a>
+        <a href="#catalog" onclick="setCategory('coloring')" class="hover:opacity-80 transition" data-i18n="nav_coloring">دفاتر التلوين</a>
+        <a href="#coloring-studio" class="hover:opacity-80 transition" data-i18n="nav_studio">جرّب التلوين</a>
+        <button onclick="openLibraryModal()" class="flex items-center gap-1.5 hover:opacity-80 transition">
+          <span data-i18n="nav_library">مكتبتي</span>
+          <span id="library-badge-nav" class="hidden text-[11px] px-1.5 py-0.5 rounded-full font-extrabold text-white" style="background: var(--nb-emerald);">0</span>
+        </button>
+      </nav>
+
+      <!-- Global Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Currency Selector -->
+        <select id="currency-select" aria-label="Currency" onchange="changeCurrency(this.value)"
+          class="text-xs font-bold rounded-lg px-2 py-2 border outline-none cursor-pointer"
+          style="background: var(--nb-surface); border-color: var(--nb-border); color: var(--nb-ink);">
+          <option value="USD">$ USD</option>
+          <option value="EUR">€ EUR</option>
+          <option value="DZD">د.ج DZD</option>
+          <option value="SAR">ر.س SAR</option>
+          <option value="AED">د.إ AED</option>
+          <option value="GBP">£ GBP</option>
+        </select>
+
+        <!-- Language Switcher -->
+        <button id="lang-toggle" onclick="toggleLanguage()"
+          class="text-xs font-extrabold rounded-lg px-2.5 sm:px-3 py-2 border transition hover:opacity-90"
+          style="background: var(--nb-teal-soft); border-color: var(--nb-teal); color: var(--nb-teal);">
+          EN
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme"
+          class="w-9 h-9 rounded-lg border flex items-center justify-center transition hover:opacity-80"
+          style="background: var(--nb-surface); border-color: var(--nb-border); color: var(--nb-ink);">
+          <span id="theme-icon">🌙</span>
+        </button>
+
+        <!-- Library button (mobile/tablet) -->
+        <button onclick="openLibraryModal()" class="lg:hidden relative w-9 h-9 rounded-lg border flex items-center justify-center"
+          style="background: var(--nb-surface); border-color: var(--nb-border); color: var(--nb-ink);" aria-label="My Library">
+          📚
+          <span id="library-badge-mob" class="hidden absolute -top-1.5 -right-1.5 text-[10px] w-4 h-4 rounded-full font-bold text-white flex items-center justify-center" style="background: var(--nb-emerald);">0</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button id="cart-open-btn" onclick="openCart()" class="nb-btn-primary relative rounded-xl px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+          <span>🛒</span>
+          <span class="hidden sm:inline" data-i18n="nav_cart">السلة</span>
+          <span id="cart-count" class="min-w-[20px] h-5 px-1 rounded-full bg-white text-[11px] font-black flex items-center justify-center" style="color: var(--nb-coral);">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-10">
+      <div class="nb-hero-panel rounded-3xl p-6 sm:p-10 lg:p-12 overflow-hidden relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
+          <!-- Copy -->
+          <div class="lg:col-span-6 space-y-5">
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-[1.2] tracking-tight" data-i18n="hero_title">
+              اكتشف عالماً مشرقاً من الكتب، قصص الأطفال ودفاتر التلوين الرقمية
+            </h1>
+            <p class="text-sm sm:text-base leading-relaxed max-w-xl" style="color: var(--nb-muted);" data-i18n="hero_desc">
+              مكتبة رقمية عالمية تضم روائع الكتب العربية والعالمية، قصص القراءة المصورة للأطفال، وكتب تعلم التلوين القابلة للطباعة. كل كتاب متاح للتحميل الفوري مع بوستره بدقة عالية بعد الدفع الآمن ببطاقة Visa أو Mastercard.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#catalog" class="nb-btn-primary rounded-2xl px-6 py-3.5 text-sm sm:text-base font-extrabold inline-flex items-center gap-2">
+                <span data-i18n="hero_cta_primary">تصفح الكتب والبوسترات</span>
+                <span>→</span>
+              </a>
+              <a href="#coloring-studio" class="rounded-2xl px-5 py-3.5 text-sm sm:text-base font-bold border-2 inline-flex items-center gap-2 transition hover:opacity-85"
+                style="background: var(--nb-surface); border-color: var(--nb-teal); color: var(--nb-teal);">
+                <span>🎨</span>
+                <span data-i18n="hero_cta_secondary">جرّب التلوين مباشرة</span>
+              </a>
+            </div>
+            <!-- Key Trust Stats -->
+            <div class="grid grid-cols-3 gap-3 pt-4 border-t" style="border-color: color-mix(in srgb, var(--nb-ink) 12%, transparent);">
+              <div>
+                <div class="text-xl sm:text-2xl font-black" style="color: var(--nb-teal);">+190</div>
+                <div class="text-xs font-semibold" style="color: var(--nb-muted);" data-i18n="stat_countries">دولة مدعومة عالمياً</div>
+              </div>
+              <div>
+                <div class="text-xl sm:text-2xl font-black" style="color: var(--nb-coral);">HD</div>
+                <div class="text-xs font-semibold" style="color: var(--nb-muted);" data-i18n="stat_posters">بوستر مع كل كتاب</div>
+              </div>
+              <div>
+                <div class="text-xl sm:text-2xl font-black" style="color: var(--nb-emerald);">Visa</div>
+                <div class="text-xs font-semibold" style="color: var(--nb-muted);" data-i18n="stat_pay">و Mastercard فورياً</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Artwork -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4" style="border-color: var(--nb-surface);">
+              <img src="assets/hero-banner.jpg" alt="Noorana Books Collection" class="w-full h-auto object-cover aspect-[16/9]" />
+              <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 rounded-2xl p-3 sm:p-3.5 backdrop-blur-md flex items-center justify-between gap-3 border"
+                style="background: rgba(19, 35, 47, 0.78); border-color: rgba(255,255,255,0.2); color: #FFFFFF;">
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-sm font-extrabold truncate" data-i18n="hero_card_title">باقة الكتب العالمية + البوسترات</div>
+                  <div class="text-[11px] opacity-85 truncate" data-i18n="hero_card_sub">9 كتب مختارة مع بوسترات عالية الدقة قابلة للتحميل</div>
+                </div>
+                <button onclick="addAllBundle()" class="shrink-0 rounded-xl px-3 py-2 text-xs font-extrabold transition hover:opacity-90" style="background: var(--nb-gold); color: #13232F;">
+                  <span data-i18n="hero_bundle_btn">خصم 25% للكل</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-10">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="nb-card rounded-2xl p-4 flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center text-xl" style="background: var(--nb-teal-soft);">🌍</div>
+          <div>
+            <div class="text-xs sm:text-sm font-extrabold" data-i18n="trust_1_t">انتشار عالمي فوري</div>
+            <div class="text-[11px]" style="color: var(--nb-muted);" data-i18n="trust_1_d">عربي وإنجليزي بـ 6 عملات</div>
+          </div>
+        </div>
+        <div class="nb-card rounded-2xl p-4 flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center text-xl" style="background: var(--nb-coral-soft);">🔒</div>
+          <div>
+            <div class="text-xs sm:text-sm font-extrabold" data-i18n="trust_2_t">دفع آمن Visa / MC</div>
+            <div class="text-[11px]" style="color: var(--nb-muted);" data-i18n="trust_2_d">حماية 3DS وتشفير SSL</div>
+          </div>
+        </div>
+        <div class="nb-card rounded-2xl p-4 flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center text-xl" style="background: var(--nb-gold-soft);">🖼️</div>
+          <div>
+            <div class="text-xs sm:text-sm font-extrabold" data-i18n="trust_3_t">تحميل مع البوستر HD</div>
+            <div class="text-[11px]" style="color: var(--nb-muted);" data-i18n="trust_3_d">الكتاب + غلافه للطباعة</div>
+          </div>
+        </div>
+        <div class="nb-card rounded-2xl p-4 flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center text-xl" style="background: var(--nb-emerald-soft);">⚡</div>
+          <div>
+            <div class="text-xs sm:text-sm font-extrabold" data-i18n="trust_4_t">مكتبة دائمة</div>
+            <div class="text-[11px]" style="color: var(--nb-muted);" data-i18n="trust_4_d">حمّل كتبك في أي وقت</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Core Category Pillar Tiles -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-12">
+      <div class="text-center max-w-2xl mx-auto mb-7">
+        <h2 class="text-2xl sm:text-3xl font-black tracking-tight" data-i18n="pillars_title">ثلاثة عوالم في مكتبة واحدة</h2>
+        <p class="text-sm mt-2" style="color: var(--nb-muted);" data-i18n="pillars_sub">اختر قسمك المفضل واستمتع بتجربة قراءة وتلوين استثنائية لجميع الأعمار</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <button onclick="setCategory('ebooks', true)" class="nb-card nb-book-card text-start rounded-3xl p-6 group relative overflow-hidden">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-4" style="background: var(--nb-teal-soft);">📘</div>
+          <h3 class="text-lg font-black mb-1.5" data-i18n="pillar_1_t">الكتب الإلكترونية العالمية والعربية</h3>
+          <p class="text-xs sm:text-sm leading-relaxed mb-4" style="color: var(--nb-muted);" data-i18n="pillar_1_d">روائع الأدب العالمي والعربي بصيغ EPUB و PDF مع بوسترات فنية قابلة للتحميل.</p>
+          <span class="text-xs font-extrabold inline-flex items-center gap-1" style="color: var(--nb-teal);" data-i18n="pillar_explore">استكشف القسم →</span>
+        </button>
+
+        <button onclick="setCategory('stories', true)" class="nb-card nb-book-card text-start rounded-3xl p-6 group relative overflow-hidden">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-4" style="background: var(--nb-berry-soft);">🌟</div>
+          <h3 class="text-lg font-black mb-1.5" data-i18n="pillar_2_t">قصص الأطفال العالمية والعربية</h3>
+          <p class="text-xs sm:text-sm leading-relaxed mb-4" style="color: var(--nb-muted);" data-i18n="pillar_2_d">حكايات مشوقة وملهمة لتنمية حب القراءة والخيال لدى الأطفال من 4 إلى 12 سنة.</p>
+          <span class="text-xs font-extrabold inline-flex items-center gap-1" style="color: var(--nb-berry);" data-i18n="pillar_explore">استكشف القسم →</span>
+        </button>
+
+        <button onclick="setCategory('coloring', true)" class="nb-card nb-book-card text-start rounded-3xl p-6 group relative overflow-hidden">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-4" style="background: var(--nb-gold-soft);">🖍️</div>
+          <h3 class="text-lg font-black mb-1.5" data-i18n="pillar_3_t">كتب تعلم التلوين للأطفال</h3>
+          <p class="text-xs sm:text-sm leading-relaxed mb-4" style="color: var(--nb-muted);" data-i18n="pillar_3_d">دفاتر تلوين تعليمية قابلة للطباعة (A4) للحروف والحيوانات والفضاء والمحيطات.</p>
+          <span class="text-xs font-extrabold inline-flex items-center gap-1" style="color: var(--nb-coral);" data-i18n="pillar_explore">استكشف القسم →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 pb-14 scroll-mt-20">
+      <!-- Header & Controls -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black tracking-tight" data-i18n="catalog_title">مكتبة الكتب والبوسترات العالمية</h2>
+          <p class="text-sm mt-1" style="color: var(--nb-muted);" data-i18n="catalog_sub">حمّل أي كتاب مع بوستره بدقة عالية فور إتمام الدفع بـ Visa أو Mastercard</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="view-grid-btn" onclick="setViewMode('grid')" class="rounded-xl px-3 py-2 text-xs font-bold border transition"
+            style="background: var(--nb-teal); color: #fff; border-color: var(--nb-teal);" data-i18n="view_store">عرض المتجر</button>
+          <button id="view-posters-btn" onclick="setViewMode('posters')" class="rounded-xl px-3 py-2 text-xs font-bold border transition"
+            style="background: var(--nb-surface); color: var(--nb-ink); border-color: var(--nb-border);" data-i18n="view_posters">معرض البوسترات</button>
+          <button onclick="addAllBundle()" class="rounded-xl px-3.5 py-2 text-xs font-extrabold border transition hover:opacity-90"
+            style="background: var(--nb-gold-soft); color: #9A5B00; border-color: var(--nb-gold);" data-i18n="bundle_all_btn">🎁 أضف جميع الكتب (-25%)</button>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="nb-card rounded-2xl p-3 sm:p-4 mb-7 space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <!-- Category Tabs -->
+          <div class="flex items-center gap-2 overflow-x-auto nb-scrollbar pb-1 lg:pb-0 whitespace-nowrap" id="category-tabs"></div>
+
+          <!-- Search & Sort -->
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+            <div class="relative flex-1 sm:w-56">
+              <input id="search-input" type="text" oninput="renderCatalog()"
+                class="w-full rounded-xl border px-3.5 py-2 text-xs sm:text-sm outline-none focus:ring-2"
+                style="background: var(--nb-bg); border-color: var(--nb-border); color: var(--nb-ink);"
+                data-i18n-placeholder="search_ph" placeholder="ابحث عن كتاب أو مؤلف..." />
+            </div>
+            <select id="origin-filter" onchange="renderCatalog()"
+              class="rounded-xl border px-2.5 py-2 text-xs font-bold outline-none cursor-pointer"
+              style="background: var(--nb-bg); border-color: var(--nb-border); color: var(--nb-ink);">
+              <option value="all" data-i18n="origin_all">كل الإصدارات</option>
+              <option value="arabic" data-i18n="origin_ar">عربي</option>
+              <option value="global" data-i18n="origin_global">عالمي</option>
+              <option value="bilingual" data-i18n="origin_bi">ثنائي اللغة</option>
+            </select>
+            <select id="sort-select" onchange="renderCatalog()"
+              class="rounded-xl border px-2.5 py-2 text-xs font-bold outline-none cursor-pointer"
+              style="background: var(--nb-bg); border-color: var(--nb-border); color: var(--nb-ink);">
+              <option value="popular" data-i18n="sort_pop">الأكثر مبيعاً</option>
+              <option value="price-asc" data-i18n="sort_low">الأقل سعراً</option>
+              <option value="price-desc" data-i18n="sort_high">الأعلى سعراً</option>
+              <option value="rating" data-i18n="sort_rate">الأعلى تقييماً</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Books Grid -->
+      <div id="books-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden nb-card rounded-3xl p-12 text-center">
+        <div class="text-4xl mb-3">📚</div>
+        <h3 class="text-lg font-extrabold" data-i18n="empty_title">لم نجد كتباً مطابقة لبحثك</h3>
+        <p class="text-sm mt-1 mb-4" style="color: var(--nb-muted);" data-i18n="empty_sub">جرب مسح البحث أو اختيار تصنيف آخر.</p>
+        <button onclick="resetFilters()" class="nb-btn-teal rounded-xl px-5 py-2.5 text-sm font-bold" data-i18n="reset_btn">عرض جميع الكتب</button>
+      </div>
+    </section>
+
+    <!-- Interactive Coloring Studio -->
+    <section id="coloring-studio" class="max-w-7xl mx-auto px-4 sm:px-6 pb-14 scroll-mt-20">
+      <div class="nb-card rounded-3xl p-6 sm:p-8 lg:p-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full" style="background: var(--nb-gold-soft); color: #9A5B00;" data-i18n="studio_tag">تجربة تفاعلية مجانية للأطفال</span>
+            <h2 class="text-2xl sm:text-3xl font-black leading-tight" data-i18n="studio_title">مرسم التلوين التفاعلي</h2>
+            <p class="text-sm leading-relaxed" style="color: var(--nb-muted);" data-i18n="studio_desc">
+              اختر لوناً ثم انقر على أي جزء من الرسمة لتلوينها مباشرة! جميع دفاتر التلوين في مكتبة نورانا تأتي بصفحات A4 واضحة جاهزة للطباعة والتلوين في المنزل أو المدرسة.
+            </p>
+            <!-- Palette -->
+            <div>
+              <div class="text-xs font-bold mb-2" style="color: var(--nb-muted);" data-i18n="studio_pick">اختر لون القلم:</div>
+              <div id="color-palette" class="flex flex-wrap items-center gap-2.5"></div>
+            </div>
+            <!-- Studio Actions -->
+            <div class="flex flex-wrap gap-2.5 pt-2">
+              <button onclick="resetColoring()" class="rounded-xl px-4 py-2.5 text-xs font-bold border transition hover:opacity-85"
+                style="background: var(--nb-sand); border-color: var(--nb-border); color: var(--nb-ink);" data-i18n="studio_reset">↺ إعادة التلوين</button>
+              <button onclick="downloadColoringArt()" class="nb-btn-teal rounded-xl px-4 py-2.5 text-xs font-extrabold" data-i18n="studio_dl">⬇ تحميل لوحتي PNG</button>
+              <button onclick="setCategory('coloring', true)" class="rounded-xl px-4 py-2.5 text-xs font-extrabold border"
+                style="background: var(--nb-coral-soft); border-color: var(--nb-coral); color: var(--nb-coral);" data-i18n="studio_more">تصفح دفاتر التلوين</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 flex justify-center">
+            <div class="w-full max-w-md rounded-3xl p-4 border-2 border-dashed shadow-inner" style="background: #FFFFFF; border-color: var(--nb-teal);">
+              <svg id="coloring-svg" viewBox="0 0 420 340" class="w-full h-auto select-none">
+                <!-- Sky & sun -->
+                <rect x="0" y="0" width="420" height="340" rx="18" fill="#FFFFFF" class="nb-color-region" data-orig="#FFFFFF"/>
+                <circle cx="352" cy="64" r="34" fill="#FFFFFF" stroke="#13232F" stroke-width="3.5" class="nb-color-region" data-orig="#FFFFFF"/>
+                <!-- Clouds -->
+                <path d="M36 90 Q52 62 82 70 Q102 48 130 62 Q154 66 154 90 Z" fill="#FFFFFF" stroke="#13232F" stroke-width="3" class="nb-color-region" data-orig="#FFFFFF"/>
+                <path d="M236 105 Q250 84 274 90 Q288 74 310 86 Q326 90 326 105 Z" fill="#FFFFFF" stroke="#13232F" stroke-width="3" class="nb-color-region" data-orig="#FFFFFF"/>
+                <!-- Rolling Hills -->
+                <path d="M0 245 Q110 198 220 248 T420 232 V340 H0 Z" fill="#FFFFFF" stroke="#13232F" stroke-width="3.5" class="nb-color-region" data-orig="#FFFFFF"/>
+                <path d="M0 278 Q130 248 260 282 T420 270 V340 H0 Z" fill="#FFFFFF" stroke="#13232F" stroke-width="3.5" class="nb-color-region" data-orig="#FFFFFF"/>
+                <!-- Hot Air Balloon -->
+                <g transform="translate(178,124)">
+                  <line x1="-12" y1="48" x2="-8" y2="70" stroke="#13232F" stroke-width="2.5"/>
+                  <line x1="12" y1="48" x2="8" y2="70" stroke="#13232F" stroke-width="2.5"/>
+                  <rect x="-15" y="70" width="30" height="22" rx="4" fill="#FFFFFF" stroke="#13232F" stroke-width="3" class="nb-color-region" data-orig="#FFFFFF"/>
+                  <path d="M0 -62 C48 -62 68 -24 56 16 C48 38 26 50 14 50 L-14 50 C-26 50 -48 38 -56 16 C-68 -24 -48 -62 0 -62 Z" fill="#FFFFFF" stroke="#13232F" stroke-width="3.5" class="nb-color-region" data-orig="#FFFFFF"/>
+                  <path d="M0 -62 C26 -62 36 -24 30 16 C26 38 14 50 7 50 L-7 50 C-14 50 -26 38 -30 16 C-36 -24 -26 -62 0 -62 Z" fill="#FFFFFF" stroke="#13232F" stroke-width="3" class="nb-color-region" data-orig="#FFFFFF"/>
+                  <path d="M-57 -6 Q0 12 57 -6 L54 12 Q0 28 -54 12 Z" fill="#FFFFFF" stroke="#13232F" stroke-width="3" class="nb-color-region" data-orig="#FFFFFF"/>
+                </g>
+                <!-- Smiling Little Tree -->
+                <rect x="64" y="216" width="18" height="44" rx="4" fill="#FFFFFF" stroke="#13232F" stroke-width="3" class="nb-color-region" data-orig="#FFFFFF"/>
+                <circle cx="73" cy="196" r="30" fill="#FFFFFF" stroke="#13232F" stroke-width="3.5" class="nb-color-region" data-orig="#FFFFFF"/>
+                <!-- Friendly Fennec Fox -->
+                <g transform="translate(310,234)">
+                  <path d="M-26 38 Q-58 24 -48 -2 Q-30 10 -20 30 Z" fill="#FFFFFF" stroke="#13232F" stroke-width="3" class="nb-color-region" data-orig="#FFFFFF"/>
+                  <ellipse cx="0" cy="24" rx="26" ry="30" fill="#FFFFFF" stroke="#13232F" stroke-width="3.5" class="nb-color-region" data-orig="#FFFFFF"/>
+                  <polygon points="-18,-6 -34,-42 -4,-14" fill="#FFFFFF" stroke="#13232F" stroke-width="3" class="nb-color-region" data-orig="#FFFFFF"/>
+                  <polygon points="18,-6 34,-42 4,-14" fill="#FFFFFF" stroke="#13232F" stroke-width="3" class="nb-color-region" data-orig="#FFFFFF"/>
+                  <ellipse cx="0" cy="2" rx="26" ry="20" fill="#FFFFFF" stroke="#13232F" stroke-width="3.5" class="nb-color-region" data-orig="#FFFFFF"/>
+                  <circle cx="-10" cy="-2" r="3.5" fill="#13232F"/>
+                  <circle cx="10" cy="-2" r="3.5" fill="#13232F"/>
+                  <circle cx="0" cy="8" r="4" fill="#13232F"/>
+                  <path d="M-6 14 Q0 19 6 14" stroke="#13232F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                </g>
+                <!-- Playful Flowers -->
+                <g transform="translate(155,286)">
+                  <circle cx="0" cy="0" r="10" fill="#FFFFFF" stroke="#13232F" stroke-width="2.5" class="nb-color-region" data-orig="#FFFFFF"/>
+                  <circle cx="-11" cy="0" r="6" fill="#FFFFFF" stroke="#13232F" stroke-width="2.2" class="nb-color-region" data-orig="#FFFFFF"/>
+                  <circle cx="11" cy="0" r="6" fill="#FFFFFF" stroke="#13232F" stroke-width="2.2" class="nb-color-region" data-orig="#FFFFFF"/>
+                  <circle cx="0" cy="-11" r="6" fill="#FFFFFF" stroke="#13232F" stroke-width="2.2" class="nb-color-region" data-orig="#FFFFFF"/>
+                  <circle cx="0" cy="11" r="6" fill="#FFFFFF" stroke="#13232F" stroke-width="2.2" class="nb-color-region" data-orig="#FFFFFF"/>
+                </g>
+                <g transform="translate(218,300)">
+                  <circle cx="0" cy="0" r="9" fill="#FFFFFF" stroke="#13232F" stroke-width="2.5" class="nb-color-region" data-orig="#FFFFFF"/>
+                  <circle cx="-10" cy="0" r="5" fill="#FFFFFF" stroke="#13232F" stroke-width="2" class="nb-color-region" data-orig="#FFFFFF"/>
+                  <circle cx="10" cy="0" r="5" fill="#FFFFFF" stroke="#13232F" stroke-width="2" class="nb-color-region" data-orig="#FFFFFF"/>
+                  <circle cx="0" cy="-10" r="5" fill="#FFFFFF" stroke="#13232F" stroke-width="2" class="nb-color-region" data-orig="#FFFFFF"/>
+                  <circle cx="0" cy="10" r="5" fill="#FFFFFF" stroke="#13232F" stroke-width="2" class="nb-color-region" data-orig="#FFFFFF"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Global Reviews -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-14">
+      <div class="text-center max-w-2xl mx-auto mb-7">
+        <h2 class="text-2xl sm:text-3xl font-black tracking-tight" data-i18n="rev_title">آراء القراء والأهالي حول العالم</h2>
+        <p class="text-sm mt-1" style="color: var(--nb-muted);" data-i18n="rev_sub">موثوق من آلاف العائلات والقراء في أكثر من 190 دولة</p>
+      </div>
+      <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 pb-16">
+      <h2 class="text-2xl sm:text-3xl font-black text-center mb-6" data-i18n="faq_title">الأسئلة الشائعة</h2>
+      <div id="faq-list" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t pt-12 pb-8" style="background: var(--nb-sand); border-color: var(--nb-border);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b" style="border-color: var(--nb-border);">
+        <div class="md:col-span-5 space-y-3">
+          <div class="font-black text-xl" data-i18n="brand_name">مكتبة نورانا</div>
+          <p class="text-xs sm:text-sm leading-relaxed max-w-sm" style="color: var(--nb-muted);" data-i18n="footer_about">
+            منصة رقمية عالمية لبيع الكتب الإلكترونية العربية والعالمية، قصص الأطفال المصورة، ودفاتر التلوين القابلة للطباعة مع تحميل فوري للبوستر عالي الدقة بعد الدفع الآمن.
+          </p>
+          <!-- Payment Badges -->
+          <div class="flex items-center gap-2 pt-2">
+            <span class="inline-flex items-center justify-center rounded-lg px-3 py-1.5 text-xs font-black tracking-wider bg-white border shadow-sm" style="color: #1434CB; border-color: var(--nb-border);">VISA</span>
+            <span class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-bold bg-white border shadow-sm" style="color: #13232F; border-color: var(--nb-border);">
+              <span class="w-3.5 h-3.5 rounded-full inline-block" style="background: #EB001B;"></span>
+              <span class="w-3.5 h-3.5 rounded-full -mx-2 inline-block opacity-90" style="background: #F79E1B;"></span>
+              <span class="ms-2">Mastercard</span>
+            </span>
+            <span class="inline-flex items-center rounded-lg px-2.5 py-1.5 text-[11px] font-bold" style="background: var(--nb-emerald-soft); color: var(--nb-emerald);">SSL 256-bit</span>
+          </div>
+        </div>
+        <div class="md:col-span-3 space-y-2 text-xs sm:text-sm">
+          <div class="font-extrabold mb-2" data-i18n="footer_links">روابط سريعة</div>
+          <div><a href="#catalog" onclick="setCategory('ebooks')" class="hover:underline" style="color: var(--nb-muted);" data-i18n="nav_ebooks">الكتب الإلكترونية</a></div>
+          <div><a href="#catalog" onclick="setCategory('stories')" class="hover:underline" style="color: var(--nb-muted);" data-i18n="nav_stories">قصص الأطفال</a></div>
+          <div><a href="#catalog" onclick="setCategory('coloring')" class="hover:underline" style="color: var(--nb-muted);" data-i18n="nav_coloring">دفاتر التلوين</a></div>
+          <div><button onclick="openLibraryModal()" class="hover:underline" style="color: var(--nb-muted);" data-i18n="nav_library">مكتبتي</button></div>
+        </div>
+        <div class="md:col-span-4 space-y-3">
+          <div class="font-extrabold text-sm" data-i18n="news_title">اشترك ليصلك كل كتاب جديد</div>
+          <form onsubmit="subscribeNewsletter(event)" class="flex gap-2">
+            <input id="news-email" type="email" required class="flex-1 min-w-0 rounded-xl border px-3 py-2 text-xs sm:text-sm outline-none"
+              style="background: var(--nb-surface); border-color: var(--nb-border); color: var(--nb-ink);"
+              data-i18n-placeholder="news_ph" placeholder="بريدك الإلكتروني..." />
+            <button type="submit" class="nb-btn-teal rounded-xl px-4 py-2 text-xs font-extrabold shrink-0" data-i18n="news_btn">اشتراك</button>
+          </form>
+          <p id="news-msg" class="hidden text-xs font-bold" style="color: var(--nb-emerald);"></p>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs" style="color: var(--nb-muted);">
+        <span data-i18n="footer_copy">© 2026 مكتبة نورانا العالمية (Noorana Books). جميع الحقوق محفوظة.</span>
+        <span data-i18n="demo_note_short">واجهة معاينة تفاعلية — الدفع بـ Visa/Mastercard يعمل في الوضع التجريبي</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Book Detail / Preview Modal -->
+  <div id="book-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-sm" onclick="if(event.target===this) closeBookModal()">
+    <div id="book-modal-body" class="nb-card w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl p-5 sm:p-7 nb-fade-in"></div>
+  </div>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-sm" onclick="if(event.target===this) closeCart()">
+    <aside class="w-full max-w-md h-full flex flex-col shadow-2xl border-s" style="background: var(--nb-surface); border-color: var(--nb-border);">
+      <div class="p-5 border-b flex items-center justify-between" style="border-color: var(--nb-border);">
+        <h3 class="text-lg font-black flex items-center gap-2">🛒 <span data-i18n="cart_title">سلة المشتريات</span></h3>
+        <button onclick="closeCart()" class="w-9 h-9 rounded-xl border text-lg font-bold flex items-center justify-center hover:opacity-75"
+          style="border-color: var(--nb-border);">×</button>
+      </div>
+      <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+      <div class="p-5 border-t space-y-3" style="border-color: var(--nb-border); background: var(--nb-bg);">
+        <!-- Promo Code -->
+        <div class="flex gap-2">
+          <input id="promo-input" type="text" class="flex-1 rounded-xl border px-3 py-2 text-xs font-bold uppercase outline-none"
+            style="background: var(--nb-surface); border-color: var(--nb-border); color: var(--nb-ink);"
+            data-i18n-placeholder="promo_ph" placeholder="كود خصم (مثال: WELCOME20)" />
+          <button onclick="applyPromo()" class="rounded-xl px-3.5 py-2 text-xs font-extrabold border"
+            style="background: var(--nb-teal-soft); border-color: var(--nb-teal); color: var(--nb-teal);" data-i18n="promo_apply">تطبيق</button>
+        </div>
+        <div id="promo-feedback" class="hidden text-xs font-bold"></div>
+        <!-- Totals -->
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between" style="color: var(--nb-muted);"><span data-i18n="cart_sub">المجموع الفرعي</span><span id="cart-subtotal" class="font-bold"></span></div>
+          <div id="cart-discount-row" class="hidden flex justify-between" style="color: var(--nb-emerald);"><span id="cart-discount-label"></span><span id="cart-discount" class="font-bold"></span></div>
+          <div class="flex justify-between text-base font-black pt-2 border-t" style="border-color: var(--nb-border);"><span data-i18n="cart_total">الإجمالي</span><span id="cart-total"></span></div>
+        </div>
+        <button id="checkout-open-btn" onclick="openCheckout()" class="nb-btn-primary w-full rounded-2xl py-3.5 text-sm font-black disabled:opacity-40" data-i18n="cart_checkout">
+          المتابعة للدفع عبر Visa / Mastercard
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Visa / Mastercard Checkout Modal -->
+  <div id="checkout-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6 bg-black/65 backdrop-blur-sm" onclick="if(event.target===this) closeCheckout()">
+    <div id="checkout-body" class="nb-card w-full max-w-2xl max-h-[94vh] overflow-y-auto rounded-3xl p-5 sm:p-7 nb-fade-in"></div>
+  </div>
+
+  <!-- My Library Modal -->
+  <div id="library-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-sm" onclick="if(event.target===this) closeLibraryModal()">
+    <div class="nb-card w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl p-5 sm:p-7 nb-fade-in">
+      <div class="flex items-center justify-between mb-5 pb-3 border-b" style="border-color: var(--nb-border);">
+        <div>
+          <h3 class="text-xl font-black" data-i18n="lib_title">مكتبتي الرقمية (الكتب + البوسترات)</h3>
+          <p class="text-xs mt-0.5" style="color: var(--nb-muted);" data-i18n="lib_sub">حمّل كتبك المشتراة وبوستراتها بدقة عالية في أي وقت</p>
+        </div>
+        <button onclick="closeLibraryModal()" class="w-9 h-9 rounded-xl border text-lg font-bold" style="border-color: var(--nb-border);">×</button>
+      </div>
+      <div id="library-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold shadow-2xl text-white nb-toast max-w-[92vw] text-center" style="background: #13232F;"></div>
+
+  <script>
+    // ======= Embedded Poster Artwork (High-Quality AI + Bespoke Vector Posters) =======
+    const POSTER_ASSETS = {
+      horizons: "./assets/posters/arabic-horizons.jpg",
+      arabian: "./assets/posters/arabian-nights.jpg",
+      alice: "./assets/posters/alice-wonderland.jpg",
+      lantern: "./assets/posters/lantern-boat.jpg",
+      magic: "./assets/posters/magic-coloring.jpg",
+      aroundWorld: "./assets/posters/around-world.svg",
+      kalila: "./assets/posters/kalila-fables.svg",
+      abc: "./assets/posters/abc-coloring.svg",
+      ocean: "./assets/posters/ocean-space-coloring.svg"
+    };
+
+    // ======= Currencies =======
+    const CURRENCIES = {
+      USD: { symbol: "$", rate: 1, decimals: 2, pos: "pre" },
+      EUR: { symbol: "€", rate: 0.92, decimals: 2, pos: "pre" },
+      GBP: { symbol: "£", rate: 0.79, decimals: 2, pos: "pre" },
+      SAR: { symbol: "ر.س", rate: 3.75, decimals: 2, pos: "post" },
+      AED: { symbol: "د.إ", rate: 3.67, decimals: 2, pos: "post" },
+      DZD: { symbol: "د.ج", rate: 135, decimals: 0, pos: "post" }
+    };
+
+    // ======= Catalog Data (9 Flagship Titles w/ Real Excerpts & Posters) =======
+    const BOOKS = [
+      {
+        id: "arabic-horizons",
+        category: "ebooks",
+        origin: "arabic",
+        priceUSD: 9.99,
+        rating: 4.9,
+        reviews: 318,
+        pages: 214,
+        formats: ["EPUB", "PDF", "HD Poster"],
+        age: { ar: "للكبار واليافعين", en: "Adults & YA" },
+        poster: POSTER_ASSETS.horizons,
+        accent: "#0E7C7B",
+        publicDomain: false,
+        title: { ar: "آفاق الفكر العربي المعاصر", en: "Horizons of Modern Arabic Thought" },
+        author: { ar: "د. طارق المنصور", en: "Dr. Tarek Al-Mansour" },
+        badge: { ar: "الأكثر مبيعاً", en: "Bestseller" },
+        desc: {
+          ar: "رحلة فكرية شيّقة تربط بين التراث العربي الأصيل ومستقبل المعرفة العالمية، بلغة سلسة وأنيقة مع بوستر فني هندسي عالي الدقة للطباعة.",
+          en: "An engaging intellectual journey bridging classical Arabic heritage and global innovation, delivered with a geometric gallery-grade downloadable poster."
+        },
+        excerpt: {
+          ar: "الفصل الأول: بوصلة المعرفة — حين تلتقي دقة الهندسة الأندلسية بروح التساؤل الحديث، يولد أفق جديد لا يعرف حدوداً بين الشرق والغرب. في هذا الكتاب نستكشف كيف صاغت المكتبات العربية الأولى جسور الحوار الإنساني، وكيف نستطيع اليوم بناء قارئ عالمي معتز بجذوره...",
+          en: "Chapter 1: The Compass of Knowledge — Where classical geometric precision meets modern inquiry, a new horizon emerges with no borders between East and West. In this volume we explore how early libraries built bridges of human dialogue and how today's global reader thrives..."
+        },
+        gutenbergUrl: null
+      },
+      {
+        id: "arabian-nights",
+        category: "ebooks",
+        origin: "bilingual",
+        priceUSD: 7.99,
+        rating: 4.9,
+        reviews: 642,
+        pages: 340,
+        formats: ["EPUB", "PDF", "HD Poster"],
+        age: { ar: "كلاسيك عالمي", en: "World Classic" },
+        poster: POSTER_ASSETS.arabian,
+        accent: "#D97706",
+        publicDomain: true,
+        title: { ar: "ألف ليلة وليلة (طبعة عالمية مصورة)", en: "One Thousand and One Nights" },
+        author: { ar: "تراث عربي وعالمي", en: "Classic Arabic Heritage" },
+        badge: { ar: "تحفة عالمية", en: "Global Classic" },
+        desc: {
+          ar: "الطبعة الرقمية الأنيقة لأشهر حكايات الخيال والسفر في تاريخ الأدب الإنساني، متاحة مع بوستر المصباح الذهبي بدقة طباعية عالية.",
+          en: "A luminous digital edition of the world's most celebrated tales of imagination and wonder, bundled with the Golden Lamp HD art poster."
+        },
+        excerpt: {
+          ar: "الليلة الأولى: كان يا ما كان، في قديم الزمان، حكايات تتوالد منها الحكايات كما تتلألأ النجوم في سماء الصحراء الصافية. لم تكن شهرزاد تروي القصص لتأسر السمع فقط، بل لتفتح نوافذ الحكمة والرحمة والأمل...",
+          en: "Night One: Long ago, in an age of shimmering starlight and caravan roads, tales bloomed from tales like constellations over the desert sky. Scheherazade spoke not merely to enchant, but to awaken wisdom, mercy, and hope..."
+        },
+        gutenbergUrl: "https://www.gutenberg.org/ebooks/34206"
+      },
+      {
+        id: "alice-wonderland",
+        category: "ebooks",
+        origin: "global",
+        priceUSD: 6.99,
+        rating: 4.8,
+        reviews: 529,
+        pages: 186,
+        formats: ["EPUB", "PDF", "HD Poster"],
+        age: { ar: "كلاسيك عالمي", en: "World Classic" },
+        poster: POSTER_ASSETS.alice,
+        accent: "#D9487A",
+        publicDomain: true,
+        title: { ar: "أليس في بلاد العجائب", en: "Alice's Adventures in Wonderland" },
+        author: { ar: "لويس كارول", en: "Lewis Carroll" },
+        badge: { ar: "كلاسيك محبوب", en: "Reader Favorite" },
+        desc: {
+          ar: "الرواية العالمية الخالدة بترجمة أنيقة وطبعة مزدوجة مع بوستر فني فاخر مستوحى من عالم الورود وساعة الجيب الذهبية.",
+          en: "Lewis Carroll's timeless classic in a crisp digital edition paired with our lush botanical roses & pocket-watch collector's poster."
+        },
+        excerpt: {
+          ar: "الفصل الأول: نحو جحر الأرنب — كانت أليس قد بدأت تشعر بالملل من الجلوس قرب أختها على ضفة النهر، حين مرّ فجأة أرنب أبيض بعينين ورديتين وهو يخرج ساعة من جيبه ويهمس: يا إلهي، سأتأخر كثيراً!...",
+          en: "Chapter 1: Down the Rabbit-Hole — Alice was beginning to get very tired of sitting by her sister on the bank, when suddenly a White Rabbit with pink eyes ran close by her, pulling a watch from his waistcoat-pocket..."
+        },
+        gutenbergUrl: "https://www.gutenberg.org/ebooks/11"
+      },
+      {
+        id: "lantern-boat",
+        category: "stories",
+        origin: "bilingual",
+        priceUSD: 5.99,
+        rating: 5.0,
+        reviews: 412,
+        pages: 48,
+        formats: ["PDF", "EPUB", "HD Poster"],
+        age: { ar: "4–9 سنوات", en: "Ages 4–9" },
+        poster: POSTER_ASSETS.lantern,
+        accent: "#0E7C7B",
+        publicDomain: false,
+        title: { ar: "مغامرات قارب الفانوس المضيء", en: "The Lantern Boat Adventures" },
+        author: { ar: "سلمى الزهراني", en: "Salma Al-Zahrani" },
+        badge: { ar: "جديد للأطفال", en: "Kids New" },
+        desc: {
+          ar: "قصة قبل النوم دافئة ومصورة باللغتين العربية والإنجليزية تأخذ طفلك في رحلة بحرية بين الجزر المبتسمة وحب القراءة مع بوستر لغرفة الطفل.",
+          en: "A heartwarming bilingual bedtime story sailing across starry seas and smiling islands, complete with a printable nursery wall poster."
+        },
+        excerpt: {
+          ar: "في كل مساء حين يظهر الهلال، يهمس القارب المضيء لرامي الصغير: هيا نبحر إلى جزيرة الكلمات! هناك تتطاير الصفحات مثل الفراشات، وتحكي كل موجة سراً جميلاً لمن يحسن الاستماع والخيال...",
+          en: "Every evening when the crescent moon rose, the glowing lantern boat whispered to little Rami: 'Let us sail to the Island of Words!' Pages fluttered like butterflies above the turquoise waves..."
+        },
+        gutenbergUrl: null
+      },
+      {
+        id: "around-world",
+        category: "stories",
+        origin: "global",
+        priceUSD: 6.49,
+        rating: 4.8,
+        reviews: 287,
+        pages: 92,
+        formats: ["PDF", "EPUB", "HD Poster"],
+        age: { ar: "7–12 سنة", en: "Ages 7–12" },
+        poster: POSTER_ASSETS.aroundWorld,
+        accent: "#F25C3B",
+        publicDomain: true,
+        title: { ar: "حول العالم في 80 يوماً (نسخة الأطفال)", en: "Around the World in 80 Days (Junior)" },
+        author: { ar: "جول فيرن", en: "Jules Verne" },
+        badge: { ar: "مغامرة عالمية", en: "World Adventure" },
+        desc: {
+          ar: "مغامرة شيّقة بالمنطاد والسفن البخارية عبر باريس ومصر والهند، مبسّطة للقراء الصغار مع خريطة وبوستر المنطاد الملوّن.",
+          en: "An unforgettable voyage by hot-air balloon and steamship from London to Egypt and beyond, adapted for young explorers with an HD poster."
+        },
+        excerpt: {
+          ar: "في لحظة حماسية، أشار البطل إلى الكرة الأرضية وقال بثقة: ثمانون يوماً تكفي تماماً للدوران حول الكوكب! فحلق المنطاد عالياً فوق الغيوم والأهرامات والبحار الزرقاء في سباق مرح مع الزمن...",
+          en: "With a cheerful smile, the traveler traced the globe: 'Eighty days is plenty to circle the Earth!' Soon their bright striped balloon floated above sparkling seas, ancient pyramids, and golden clouds..."
+        },
+        gutenbergUrl: "https://www.gutenberg.org/ebooks/103"
+      },
+      {
+        id: "kalila-fables",
+        category: "stories",
+        origin: "arabic",
+        priceUSD: 5.49,
+        rating: 4.9,
+        reviews: 356,
+        pages: 72,
+        formats: ["PDF", "EPUB", "HD Poster"],
+        age: { ar: "6–11 سنة", en: "Ages 6–11" },
+        poster: POSTER_ASSETS.kalila,
+        accent: "#179E68",
+        publicDomain: true,
+        title: { ar: "حكايات كليلة ودمنة المصورة", en: "Kalila & Dimna Illustrated Fables" },
+        author: { ar: "ابن المقفع (تراث)", en: "Ibn al-Muqaffa (Classic)" },
+        badge: { ar: "تربوي وملهم", en: "Values & Wisdom" },
+        desc: {
+          ar: "مجموعة مختارة من أروع القصص التربوية على ألسنة الطيور والحيوانات، بأسلوب معاصر سهل القراءة مع بوستر البومة والثعلب الذهبي.",
+          en: "A joyful illustrated selection of timeless fables teaching kindness, wit, and friendship, packaged with a vibrant owl & fox poster."
+        },
+        excerpt: {
+          ar: "حكى الحكيم للبومة الحكيمة والثعلب الذكي قصة الغزالة التي أنقذت أصدقاءها بالتعاون والذكاء، مؤكداً أن القوة الحقيقية ليست في الحجم، بل في صدق الصداقة وحسن التفكير...",
+          en: "Under the golden crescent, the wise owl and clever fox told of a small gazelle who saved her friends through teamwork and quick thinking—proving true strength lives in kindness and wisdom..."
+        },
+        gutenbergUrl: null
+      },
+      {
+        id: "magic-coloring",
+        category: "coloring",
+        origin: "bilingual",
+        priceUSD: 4.99,
+        rating: 5.0,
+        reviews: 734,
+        pages: 60,
+        formats: ["A4 PDF", "PNG", "HD Poster"],
+        age: { ar: "3–8 سنوات", en: "Ages 3–8" },
+        poster: POSTER_ASSETS.magic,
+        accent: "#F5A623",
+        publicDomain: false,
+        title: { ar: "عالم التلوين السحري (حيوانات ومناطيد)", en: "Magic Coloring World: Animals & Balloons" },
+        author: { ar: "استوديو نورانا الفني", en: "Noorana Art Studio" },
+        badge: { ar: "الأكثر طلباً", en: "Top Coloring" },
+        desc: {
+          ar: "60 صفحة تلوين بخطوط واضحة وسهلة للأطفال، تشمل ثعلب الصحراء (الفنك)، الحيتان، المناطيد والنباتات مع أمثلة ملونة وبوستر رائع.",
+          en: "60 crisp printable A4 coloring pages featuring friendly desert fennec foxes, smiling whales, balloons, and leaves—plus colored reference art & HD poster."
+        },
+        excerpt: {
+          ar: "إرشاد للوالدين: صُمّمت الصفحات بخطوط عريضة وناعمة لتناسب أيدي الصغار وتشجعهم على التناسق الحركي والإبداع الحر باستخدام أقلام الخشب أو الألوان المائية. يمكنك طباعة كل صفحة عدة مرات!",
+          en: "Parent Guide: Designed with bold, friendly outlines ideal for little hands, building fine-motor confidence with crayons, colored pencils, or watercolors. Print any page as many times as you like!"
+        },
+        gutenbergUrl: null
+      },
+      {
+        id: "abc-coloring",
+        category: "coloring",
+        origin: "bilingual",
+        priceUSD: 4.49,
+        rating: 4.9,
+        reviews: 498,
+        pages: 56,
+        formats: ["A4 PDF", "HD Poster"],
+        age: { ar: "3–7 سنوات", en: "Ages 3–7" },
+        poster: POSTER_ASSETS.abc,
+        accent: "#0E7C7B",
+        publicDomain: false,
+        title: { ar: "تلوين الحروف والأرقام (عربي / إنجليزي)", en: "Bilingual Arabic & ABC Letters Coloring" },
+        author: { ar: "استوديو نورانا التعليمي", en: "Noorana Learning Studio" },
+        badge: { ar: "تعلّم باللعب", en: "Learn & Color" },
+        desc: {
+          ar: "دفتر تفاعلي يجمع بين تعلم الحروف العربية (أ–ي) والإنجليزية (A–Z) مع تمارين تلوين وتتبّع الخطوط للأطفال المبتدئين.",
+          en: "An engaging workbook uniting Arabic (أ–ي) and English (A–Z) alphabets with tracing guides, cheerful illustrations, and an HD poster."
+        },
+        excerpt: {
+          ar: "صفحة تدريبية: الحرف (أ / A) — لوّن الحرف الكبير بألوانك المفضلة ثم تتبّع النقاط الخفيفة ثلاث مرات لتكتب حرفك الأول بثقة وابتسامة!",
+          en: "Practice Sheet: Letter (A / أ) — Color the giant bubble letter with your favorite shades, then trace the dotted path three times to master your very first letter!"
+        },
+        gutenbergUrl: null
+      },
+      {
+        id: "ocean-space",
+        category: "coloring",
+        origin: "global",
+        priceUSD: 4.99,
+        rating: 4.9,
+        reviews: 311,
+        pages: 52,
+        formats: ["A4 PDF", "HD Poster"],
+        age: { ar: "5–10 سنوات", en: "Ages 5–10" },
+        poster: POSTER_ASSETS.ocean,
+        accent: "#0E4E6E",
+        publicDomain: false,
+        title: { ar: "أعماق المحيط والفضاء للتلوين", en: "Ocean & Space Explorers Coloring" },
+        author: { ar: "لينا حداد", en: "Lina Haddad" },
+        badge: { ar: "خيال وعلوم", en: "STEM + Art" },
+        desc: {
+          ar: "دفتر مدهش يدمج بين الكواكب والصواريخ الفضائية والسلاحف البحرية والشعاب المرجانية مع حقائق علمية بسيطة لكل صفحة.",
+          en: "Blast off from ringed planets to vibrant coral reefs! 52 printable coloring sheets paired with bite-sized Arabic/English fun science facts."
+        },
+        excerpt: {
+          ar: "حقيقة علمية ممتعة: هل تعلم أن السلحفاة البحرية تستطيع الإبحار لآلاف الكيلومترات والعودة إلى الشاطئ نفسه؟ لوّن صدفتها بأنماط سداسية زاهية!",
+          en: "Fun Fact: Did you know sea turtles can navigate thousands of miles across oceans and return to the exact same beach? Bring her hexagonal shell to life with bright colors!"
+        },
+        gutenbergUrl: null
+      }
+    ];
+
+    // ======= Translations =======
+    const I18N = {
+      ar: {
+        promo_bar: "🎉 عرض الإطلاق العالمي: خصم 20% بكود WELCOME20 + بوستر فني عالي الدقة مجاناً مع كل كتاب!",
+        brand_name: "مكتبة نورانا",
+        brand_sub: "كتب عالمية • قصص • تلوين",
+        nav_catalog: "المكتبة",
+        nav_ebooks: "الكتب الإلكترونية",
+        nav_stories: "قصص الأطفال",
+        nav_coloring: "دفاتر التلوين",
+        nav_studio: "جرّب التلوين",
+        nav_library: "مكتبتي",
+        nav_cart: "السلة",
+        hero_title: "اكتشف عالماً مشرقاً من الكتب، قصص الأطفال ودفاتر التلوين الرقمية",
+        hero_desc: "مكتبة رقمية عالمية تضم روائع الكتب العربية والعالمية، قصص القراءة المصورة للأطفال، وكتب تعلم التلوين القابلة للطباعة. كل كتاب متاح للتحميل الفوري مع بوستره بدقة عالية بعد الدفع الآمن ببطاقة Visa أو Mastercard.",
+        hero_cta_primary: "تصفح الكتب والبوسترات",
+        hero_cta_secondary: "جرّب التلوين مباشرة",
+        stat_countries: "دولة مدعومة عالمياً",
+        stat_posters: "بوستر مع كل كتاب",
+        stat_pay: "و Mastercard فورياً",
+        hero_card_title: "باقة الكتب العالمية + البوسترات",
+        hero_card_sub: "9 كتب مختارة مع بوسترات عالية الدقة قابلة للتحميل",
+        hero_bundle_btn: "خصم 25% للكل",
+        trust_1_t: "انتشار عالمي فوري",
+        trust_1_d: "عربي وإنجليزي بـ 6 عملات",
+        trust_2_t: "دفع آمن Visa / MC",
+        trust_2_d: "حماية 3DS وتشفير SSL",
+        trust_3_t: "تحميل مع البوستر HD",
+        trust_3_d: "الكتاب + غلافه للطباعة",
+        trust_4_t: "مكتبة دائمة",
+        trust_4_d: "حمّل كتبك في أي وقت",
+        pillars_title: "ثلاثة عوالم في مكتبة واحدة",
+        pillars_sub: "اختر قسمك المفضل واستمتع بتجربة قراءة وتلوين استثنائية لجميع الأعمار",
+        pillar_1_t: "الكتب الإلكترونية العالمية والعربية",
+        pillar_1_d: "روائع الأدب العالمي والعربي بصيغ EPUB و PDF مع بوسترات فنية قابلة للتحميل.",
+        pillar_2_t: "قصص الأطفال العالمية والعربية",
+        pillar_2_d: "حكايات مشوقة وملهمة لتنمية حب القراءة والخيال لدى الأطفال من 4 إلى 12 سنة.",
+        pillar_3_t: "كتب تعلم التلوين للأطفال",
+        pillar_3_d: "دفاتر تلوين تعليمية قابلة للطباعة (A4) للحروف والحيوانات والفضاء والمحيطات.",
+        pillar_explore: "استكشف القسم ←",
+        catalog_title: "مكتبة الكتب والبوسترات العالمية",
+        catalog_sub: "حمّل أي كتاب مع بوستره بدقة عالية فور إتمام الدفع بـ Visa أو Mastercard",
+        view_store: "عرض المتجر",
+        view_posters: "معرض البوسترات",
+        bundle_all_btn: "🎁 أضف جميع الكتب (-25%)",
+        search_ph: "ابحث عن كتاب أو مؤلف...",
+        origin_all: "كل الإصدارات",
+        origin_ar: "عربي",
+        origin_global: "عالمي",
+        origin_bi: "ثنائي اللغة",
+        sort_pop: "الأكثر مبيعاً",
+        sort_low: "الأقل سعراً",
+        sort_high: "الأعلى سعراً",
+        sort_rate: "الأعلى تقييماً",
+        cat_all: "الكل",
+        cat_ebooks: "الكتب الإلكترونية",
+        cat_stories: "قصص الأطفال",
+        cat_coloring: "دفاتر التلوين",
+        empty_title: "لم نجد كتباً مطابقة لبحثك",
+        empty_sub: "جرب مسح البحث أو اختيار تصنيف آخر.",
+        reset_btn: "عرض جميع الكتب",
+        btn_preview: "معاينة",
+        btn_add: "أضف للسلة",
+        btn_in_cart: "في السلة",
+        btn_owned: "✓ في مكتبتي — تحميل",
+        btn_dl_poster: "بوستر HD",
+        btn_dl_book: "تحميل الكتاب",
+        btn_dl_bundle: "تحميل الكل (كتاب + بوستر)",
+        locked_note: "🔒 الدفع عبر Visa أو Mastercard يفتح تحميل الكتاب والبوستر HD فوراً",
+        studio_tag: "تجربة تفاعلية مجانية للأطفال",
+        studio_title: "مرسم التلوين التفاعلي",
+        studio_desc: "اختر لوناً ثم انقر على أي جزء من الرسمة لتلوينها مباشرة! جميع دفاتر التلوين في مكتبة نورانا تأتي بصفحات A4 واضحة جاهزة للطباعة والتلوين في المنزل أو المدرسة.",
+        studio_pick: "اختر لون القلم:",
+        studio_reset: "↺ إعادة التلوين",
+        studio_dl: "⬇ تحميل لوحتي PNG",
+        studio_more: "تصفح دفاتر التلوين",
+        rev_title: "آراء القراء والأهالي حول العالم",
+        rev_sub: "موثوق من آلاف العائلات والقراء في أكثر من 190 دولة",
+        faq_title: "الأسئلة الشائعة",
+        footer_about: "منصة رقمية عالمية لبيع الكتب الإلكترونية العربية والعالمية، قصص الأطفال المصورة، ودفاتر التلوين القابلة للطباعة مع تحميل فوري للبوستر عالي الدقة بعد الدفع الآمن.",
+        footer_links: "روابط سريعة",
+        news_title: "اشترك ليصلك كل كتاب جديد",
+        news_ph: "بريدك الإلكتروني...",
+        news_btn: "اشتراك",
+        news_ok: "تم اشتراكك بنجاح! تفقد بريدك للحصول على كود WELCOME20 🎉",
+        footer_copy: "© 2026 مكتبة نورانا العالمية (Noorana Books). جميع الحقوق محفوظة.",
+        demo_note_short: "واجهة معاينة تفاعلية — الدفع بـ Visa/Mastercard يعمل في الوضع التجريبي",
+        cart_title: "سلة المشتريات",
+        cart_empty: "سلتك فارغة حالياً. أضف كتباً أو باقة الكتب العالمية!",
+        promo_ph: "كود خصم (WELCOME20 أو KIDS15)",
+        promo_apply: "تطبيق",
+        cart_sub: "المجموع الفرعي",
+        cart_total: "الإجمالي",
+        cart_checkout: "المتابعة للدفع عبر Visa / Mastercard",
+        lib_title: "مكتبتي الرقمية (الكتب + البوسترات)",
+        lib_sub: "حمّل كتبك المشتراة وبوستراتها بدقة عالية في أي وقت",
+        lib_empty: "لم تشترِ أي كتاب بعد. أتمم الدفع بـ Visa أو Mastercard لفتح كتبك وبوستراتها فوراً!",
+        lib_explore: "تصفح الكتب الآن",
+        pages_lbl: "صفحة",
+        included_lbl: "تشمل الحزمة",
+        excerpt_lbl: "مقتطف للمعاينة",
+        pd_badge: "عمل عالمي متاح للنشر الحر",
+        gutenberg_lbl: "رابط النص الكامل العالمي (Project Gutenberg)",
+        toast_added: "أُضيف إلى السلة:",
+        toast_already_owned: "هذا الكتاب موجود في مكتبتك الرقمية!",
+        toast_bundle: "أُضيفت جميع الكتب مع خصم الباقة 25% (BUNDLE25)!",
+        toast_dl_poster: "جاري تحميل البوستر بدقة عالية...",
+        toast_dl_book: "جاري تحميل ملف الكتاب القابل للقراءة والطباعة...",
+        toast_dl_art: "رائع! تم تحميل لوحة التلوين الخاصة بك PNG",
+        toast_promo_bad: "كود الخصم غير صالح. جرّب WELCOME20 أو KIDS15"
+      },
+      en: {
+        promo_bar: "🎉 Global Launch Offer: 20% off with code WELCOME20 + Free HD Printable Poster with every book!",
+        brand_name: "Noorana Books",
+        brand_sub: "Global E-Books • Stories • Coloring",
+        nav_catalog: "Library",
+        nav_ebooks: "E-Books",
+        nav_stories: "Kids Stories",
+        nav_coloring: "Coloring Books",
+        nav_studio: "Try Coloring",
+        nav_library: "My Library",
+        nav_cart: "Cart",
+        hero_title: "A vibrant world of e-books, kids' stories & printable coloring books",
+        hero_desc: "A global bilingual bookstore uniting Arabic & international classics, illustrated children's reading stories, and printable coloring workbooks. Unlock instant downloads bundled with HD posters right after secure Visa or Mastercard checkout.",
+        hero_cta_primary: "Explore Books & Posters",
+        hero_cta_secondary: "Try Live Coloring",
+        stat_countries: "Countries Worldwide",
+        stat_posters: "HD Poster per Book",
+        stat_pay: "& Mastercard Instant",
+        hero_card_title: "Global Books + Posters Bundle",
+        hero_card_sub: "All 9 curated books with gallery-ready HD downloadable posters",
+        hero_bundle_btn: "25% Off All",
+        trust_1_t: "Global Reach",
+        trust_1_d: "Arabic & English • 6 Currencies",
+        trust_2_t: "Secure Visa / MC",
+        trust_2_d: "3DS Protection & SSL",
+        trust_3_t: "Book + HD Poster",
+        trust_3_d: "Instant printable artwork",
+        trust_4_t: "Lifetime Library",
+        trust_4_d: "Re-download anytime",
+        pillars_title: "Three bright worlds in one bookstore",
+        pillars_sub: "Choose your shelf and enjoy joyful reading and coloring for every age",
+        pillar_1_t: "Global & Arabic E-Books",
+        pillar_1_d: "Timeless world and Arabic literature in EPUB & PDF paired with art posters.",
+        pillar_2_t: "Children's Reading Stories",
+        pillar_2_d: "Heartwarming illustrated tales nurturing imagination for ages 4 to 12.",
+        pillar_3_t: "Kids Coloring & Learning",
+        pillar_3_d: "Printable A4 coloring books for letters, animals, space, and ocean life.",
+        pillar_explore: "Explore Shelf →",
+        catalog_title: "Global Books & Posters Catalog",
+        catalog_sub: "Download any book with its high-resolution poster immediately after Visa or Mastercard payment",
+        view_store: "Store View",
+        view_posters: "Poster Gallery",
+        bundle_all_btn: "🎁 Add All Books (-25%)",
+        search_ph: "Search books or authors...",
+        origin_all: "All Editions",
+        origin_ar: "Arabic",
+        origin_global: "Global",
+        origin_bi: "Bilingual",
+        sort_pop: "Most Popular",
+        sort_low: "Price: Low to High",
+        sort_high: "Price: High to Low",
+        sort_rate: "Top Rated",
+        cat_all: "All",
+        cat_ebooks: "E-Books",
+        cat_stories: "Kids Stories",
+        cat_coloring: "Coloring Books",
+        empty_title: "No books match your search",
+        empty_sub: "Try clearing your search query or switching categories.",
+        reset_btn: "Show All Books",
+        btn_preview: "Preview",
+        btn_add: "Add to Cart",
+        btn_in_cart: "In Cart",
+        btn_owned: "✓ Owned — Download",
+        btn_dl_poster: "HD Poster",
+        btn_dl_book: "Download Book",
+        btn_dl_bundle: "Download All (Book + Poster)",
+        locked_note: "🔒 Pay with Visa or Mastercard to unlock instant Book + HD Poster downloads",
+        studio_tag: "Free Interactive Kids Preview",
+        studio_title: "Live Coloring Studio",
+        studio_desc: "Pick a bright crayon below and tap any region of the illustration to color it live! Every coloring book in Noorana comes as crisp A4 printable sheets ready for home or classroom.",
+        studio_pick: "Choose a crayon color:",
+        studio_reset: "↺ Reset Canvas",
+        studio_dl: "⬇ Download My Art PNG",
+        studio_more: "Browse Coloring Books",
+        rev_title: "Loved by readers & parents worldwide",
+        rev_sub: "Trusted by families across 190+ countries",
+        faq_title: "Frequently Asked Questions",
+        footer_about: "A globally scalable digital bookstore for Arabic & international e-books, children's storybooks, and printable coloring workbooks with instant HD poster downloads after secure payment.",
+        footer_links: "Quick Links",
+        news_title: "Get new releases in your inbox",
+        news_ph: "Your email address...",
+        news_btn: "Subscribe",
+        news_ok: "Subscribed! Check your inbox for code WELCOME20 🎉",
+        footer_copy: "© 2026 Noorana Books Global. All rights reserved.",
+        demo_note_short: "Interactive preview — Visa/Mastercard checkout runs in sandbox demo mode",
+        cart_title: "Shopping Cart",
+        cart_empty: "Your cart is empty. Add a book or the full global bundle!",
+        promo_ph: "Promo code (WELCOME20 or KIDS15)",
+        promo_apply: "Apply",
+        cart_sub: "Subtotal",
+        cart_total: "Total",
+        cart_checkout: "Proceed to Visa / Mastercard Checkout",
+        lib_title: "My Digital Library (Books + Posters)",
+        lib_sub: "Download your unlocked books and high-res posters anytime",
+        lib_empty: "No unlocked books yet. Complete a Visa or Mastercard checkout to unlock instant downloads!",
+        lib_explore: "Browse Books",
+        pages_lbl: "pages",
+        included_lbl: "Included in bundle",
+        excerpt_lbl: "Sample Preview",
+        pd_badge: "Public Domain Classic",
+        gutenberg_lbl: "Full Public-Domain Source (Project Gutenberg)",
+        toast_added: "Added to cart:",
+        toast_already_owned: "Already unlocked in My Library!",
+        toast_bundle: "All 9 books added with 25% bundle code (BUNDLE25)!",
+        toast_dl_poster: "Generating & downloading HD poster PNG...",
+        toast_dl_book: "Downloading printable digital book edition...",
+        toast_dl_art: "Awesome! Your colored artwork PNG has been downloaded.",
+        toast_promo_bad: "Invalid promo code. Try WELCOME20 or KIDS15."
+      }
+    };
+
+    const REVIEWS = [
+      { name: { ar: "أمينة بن علي", en: "Amina Benali" }, loc: { ar: "الجزائر العاصمة 🇩🇿", en: "Algiers, Algeria 🇩🇿" }, text: { ar: "الألوان والرسومات خيالية! ابني يعشق كتاب التلوين السحري وقارب الفانوس، وتحميل البوستر مع كل كتاب فكرة رائعة لغرفته.", en: "Gorgeous colors and artwork! My son adores Magic Coloring World and Lantern Boat, and printing the HD poster for his wall was such a hit." } },
+      { name: { ar: "فيصل العتيبي", en: "Faisal Al-Otaibi" }, loc: { ar: "الرياض، السعودية 🇸🇦", en: "Riyadh, Saudi Arabia 🇸🇦" }, text: { ar: "الدفع بـ Visa تم في ثوانٍ وفتحت مكتبتي مباشرة. طبعة ألف ليلة وليلة مع البوستر بدت كأنها عمل فني فاخر.", en: "Checkout with Visa took seconds and my library unlocked instantly. The Arabian Nights edition and poster look museum-quality." } },
+      { name: { ar: "Claire Martin", en: "Claire Martin" }, loc: { ar: "لندن، بريطانيا 🇬🇧", en: "London, UK 🇬🇧" }, text: { ar: "أفضل مكتبة ثنائية اللغة وجدتها! أطفالي يتعلمون الحروف العربية والإنجليزية بالتلوين والقراءة معاً.", en: "The best bilingual kids' bookstore I've found! My children are learning Arabic and English letters effortlessly through stories and coloring." } }
+    ];
+
+    const FAQS = [
+      {
+        q: { ar: "كيف أستلم الكتاب والبوستر بعد الدفع؟", en: "How do I receive my book and poster after paying?" },
+        a: { ar: "بمجرد إتمام الدفع الآمن عبر Visa أو Mastercard، تُفتح كتبك فوراً داخل قسم «مكتبتي الرقمية» مع أزرار تحميل مباشرة للكتاب الرقمي + البوستر بدقة عالية PNG + إيصال الطلب.", en: "Right after secure Visa or Mastercard checkout, every book unlocks immediately inside 'My Library' with instant download buttons for the book edition, framed HD poster PNG, and order receipt." }
+      },
+      {
+        q: { ar: "هل يقبل الموقع بطاقات Visa و Mastercard من جميع الدول؟", en: "Do you accept Visa and Mastercard worldwide?" },
+        a: { ar: "نعم، البوابة مصممة لدعم بطاقات Visa و Mastercard الدولية مع تحقق 3D Secure وعرض الأسعار بـ 6 عملات عالمية (USD, EUR, GBP, SAR, AED, DZD). النسخة الحالية تعمل في وضع المعاينة التجريبية وجاهزة للربط المباشر بـ Stripe.", en: "Yes! Our checkout is engineered for global Visa & Mastercard cards with 3D Secure verification and 6 currencies (USD, EUR, GBP, SAR, AED, DZD). This interactive preview runs in sandbox mode, ready for live Stripe keys." }
+      },
+      {
+        q: { ar: "هل يمكن طباعة كتب التلوين والبوسترات في المنزل؟", en: "Can I print the coloring books and posters at home?" },
+        a: { ar: "بالتأكيد! جميع دفاتر التلوين مصممة لمقاس A4 القياسي العالمي بخطوط واضحة، والبوسترات تُصدَّر بصيغة PNG بدقة عالية مناسبة للطباعة والتأطير.", en: "Absolutely! Every coloring workbook is formatted for standard A4 printing with crisp outlines, and posters export as high-resolution PNG files ready to print and frame." }
+      },
+      {
+        q: { ar: "هل الكتب العالمية الكلاسيكية مرخصة للتوزيع؟", en: "Are the international classic books legally licensed?" },
+        a: { ar: "نعم، الكلاسيكيات العالمية مثل «أليس في بلاد العجائب» و«حول العالم في 80 يوماً» و«ألف ليلة وليلة» و«كليلة ودمنة» تقع ضمن الملكية العامة العالمية (Public Domain)، ومرفقة بتصميمات وبوسترات حصرية من مكتبة نورانا.", en: "Yes! World classics like Alice in Wonderland, Around the World in 80 Days, One Thousand and One Nights, and Kalila & Dimna are in the public domain, enhanced with Noorana's exclusive artwork and posters." }
+      }
+    ];
+
+    const STUDIO_COLORS = [
+      { hex: "#0E7C7B", name: "Teal" },
+      { hex: "#F25C3B", name: "Coral" },
+      { hex: "#F5A623", name: "Marigold" },
+      { hex: "#179E68", name: "Emerald" },
+      { hex: "#D9487A", name: "Berry" },
+      { hex: "#3B82F6", name: "Sky" },
+      { hex: "#8B5A2B", name: "Warm Wood" },
+      { hex: "#FFFFFF", name: "Eraser" }
+    ];
+
+    const PROMOS = {
+      WELCOME20: { pct: 20, label: { ar: "خصم الترحيب 20%", en: "Welcome 20% Off" } },
+      KIDS15: { pct: 15, label: { ar: "خصم الأطفال 15%", en: "Kids Special 15%" } },
+      BUNDLE25: { pct: 25, label: { ar: "خصم الباقة الكاملة 25%", en: "Full Bundle 25% Off" } }
+    };
+
+    // ======= State =======
+    let state = {
+      lang: "ar",
+      currency: "USD",
+      category: "all",
+      viewMode: "grid",
+      cart: [],
+      owned: [], // { bookId, orderId, date }
+      promo: null,
+      activeColor: "#F25C3B",
+      dark: false
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem("noorana_store_v1") || "{}");
+      if (saved.owned) state.owned = saved.owned;
+      if (saved.cart) state.cart = saved.cart;
+      if (saved.currency && CURRENCIES[saved.currency]) state.currency = saved.currency;
+      if (saved.lang === "en" || saved.lang === "ar") state.lang = saved.lang;
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem("noorana_store_v1", JSON.stringify({
+          owned: state.owned, cart: state.cart, currency: state.currency, lang: state.lang
+        }));
+      } catch (e) {}
+    }
+
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.ar[key] || key;
+    }
+
+    function fmtPrice(usd) {
+      const c = CURRENCIES[state.currency];
+      const val = usd * c.rate;
+      const num = c.decimals === 0 ? Math.round(val).toLocaleString() : val.toFixed(c.decimals);
+      return c.pos === "pre" ? `${c.symbol}${num}` : `${num} ${c.symbol}`;
+    }
+
+    function isOwned(bookId) {
+      return state.owned.some(o => o.bookId === bookId);
+    }
+
+    let toastTimer = null;
+    function showToast(msg, bg = "#13232F") {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.background = bg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2900);
+    }
+
+    // ======= i18n & Theme =======
+    function applyTranslations() {
+      const html = document.documentElement;
+      html.lang = state.lang;
+      html.dir = state.lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("lang-toggle").textContent = state.lang === "ar" ? "EN" : "عربي";
+      document.getElementById("currency-select").value = state.currency;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        el.textContent = t(el.getAttribute("data-i18n"));
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        el.placeholder = t(el.getAttribute("data-i18n-placeholder"));
+      });
+      renderCategoryTabs();
+      renderCatalog();
+      renderReviews();
+      renderFaqs();
+      updateBadges();
+      renderCart();
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      saveState();
+      applyTranslations();
+    }
+
+    function changeCurrency(curr) {
+      state.currency = curr;
+      saveState();
+      renderCatalog();
+      renderCart();
+    }
+
+    function toggleTheme() {
+      state.dark = !state.dark;
+      document.documentElement.classList.toggle("nb-dark", state.dark);
+      document.getElementById("theme-icon").textContent = state.dark ? "☀️" : "🌙";
+    }
+
+    // ======= Category Tabs & Catalog =======
+    function setCategory(cat, scroll = false) {
+      state.category = cat;
+      renderCategoryTabs();
+      renderCatalog();
+      if (scroll) {
+        document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      const g = document.getElementById("view-grid-btn");
+      const p = document.getElementById("view-posters-btn");
+      if (mode === "grid") {
+        g.style.background = "var(--nb-teal)"; g.style.color = "#fff"; g.style.borderColor = "var(--nb-teal)";
+        p.style.background = "var(--nb-surface)"; p.style.color = "var(--nb-ink)"; p.style.borderColor = "var(--nb-border)";
+      } else {
+        p.style.background = "var(--nb-teal)"; p.style.color = "#fff"; p.style.borderColor = "var(--nb-teal)";
+        g.style.background = "var(--nb-surface)"; g.style.color = "var(--nb-ink)"; g.style.borderColor = "var(--nb-border)";
+      }
+      renderCatalog();
+    }
+
+    function renderCategoryTabs() {
+      const tabs = [
+        { id: "all", label: t("cat_all"), icon: "✨" },
+        { id: "ebooks", label: t("cat_ebooks"), icon: "📘" },
+        { id: "stories", label: t("cat_stories"), icon: "🌟" },
+        { id: "coloring", label: t("cat_coloring"), icon: "🖍️" }
+      ];
+      document.getElementById("category-tabs").innerHTML = tabs.map(tab => {
+        const active = state.category === tab.id;
+        return `<button onclick="setCategory('${tab.id}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border transition inline-flex items-center gap-1.5"
+          style="${active
+            ? 'background: var(--nb-teal); color: #FFFFFF; border-color: var(--nb-teal);'
+            : 'background: var(--nb-bg); color: var(--nb-ink); border-color: var(--nb-border);'}">
+          <span>${tab.icon}</span><span>${tab.label}</span>
+        </button>`;
+      }).join("");
+    }
+
+    function resetFilters() {
+      state.category = "all";
+      document.getElementById("search-input").value = "";
+      document.getElementById("origin-filter").value = "all";
+      document.getElementById("sort-select").value = "popular";
+      renderCategoryTabs();
+      renderCatalog();
+    }
+
+    function getFilteredBooks() {
+      const q = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
+      const origin = document.getElementById("origin-filter")?.value || "all";
+      const sort = document.getElementById("sort-select")?.value || "popular";
+      let list = BOOKS.filter(b => {
+        if (state.category !== "all" && b.category !== state.category) return false;
+        if (origin !== "all" && b.origin !== origin) return false;
+        if (q) {
+          const hay = (b.title.ar + " " + b.title.en + " " + b.author.ar + " " + b.author.en + " " + b.desc.ar + " " + b.desc.en).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (sort === "price-asc") list.sort((a, b) => a.priceUSD - b.priceUSD);
+      if (sort === "price-desc") list.sort((a, b) => b.priceUSD - a.priceUSD);
+      if (sort === "rating") list.sort((a, b) => b.rating - a.rating || b.reviews - a.reviews);
+      if (sort === "popular") list.sort((a, b) => b.reviews - a.reviews);
+      return list;
+    }
+
+    function renderCatalog() {
+      const list = getFilteredBooks();
+      const grid = document.getElementById("books-grid");
+      const empty = document.getElementById("empty-state");
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      if (state.viewMode === "posters") {
+        grid.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6";
+        grid.innerHTML = list.map(b => {
+          const owned = isOwned(b.id);
+          return `<article class="nb-card nb-book-card rounded-3xl overflow-hidden flex flex-col">
+            <div class="nb-poster-wrap relative aspect-[3/4] overflow-hidden cursor-pointer" onclick="openBookModal('${b.id}')">
+              <img src="${b.poster}" alt="${b.title[state.lang]}" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent flex flex-col justify-end p-5 text-white">
+                <div class="text-[11px] font-bold opacity-90 mb-1">${b.author[state.lang]} • ${b.age[state.lang]}</div>
+                <h3 class="text-lg font-black leading-snug mb-2">${b.title[state.lang]}</h3>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-base font-black" style="color: #FFE07A;">${fmtPrice(b.priceUSD)}</span>
+                  ${owned
+                    ? `<button onclick="event.stopPropagation(); downloadPosterPNG('${b.id}')" class="rounded-xl px-3 py-1.5 text-xs font-extrabold text-white" style="background: var(--nb-emerald);">⬇ ${t("btn_dl_poster")}</button>`
+                    : `<button onclick="event.stopPropagation(); addToCart('${b.id}')" class="nb-btn-primary rounded-xl px-3 py-1.5 text-xs font-extrabold">🔒 ${t("btn_add")}</button>`}
+                </div>
+              </div>
+            </div>
+          </article>`;
+        }).join("");
+        return;
+      }
+
+      grid.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6";
+      grid.innerHTML = list.map(b => {
+        const owned = isOwned(b.id);
+        const inCart = state.cart.includes(b.id);
+        return `<article class="nb-card nb-book-card rounded-3xl overflow-hidden flex flex-col">
+          <div class="nb-poster-wrap relative aspect-[3/4] overflow-hidden cursor-pointer" onclick="openBookModal('${b.id}')">
+            <img src="${b.poster}" alt="${b.title[state.lang]}" class="w-full h-full object-cover" />
+            <div class="absolute top-3 start-3 flex flex-wrap gap-1.5">
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full text-white shadow-sm" style="background: ${b.accent};">${b.badge[state.lang]}</span>
+              ${b.publicDomain ? `<span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-white/95 shadow-sm" style="color: #13232F;">PD</span>` : ""}
+            </div>
+            <button onclick="event.stopPropagation(); openBookModal('${b.id}')" class="absolute bottom-3 end-3 rounded-xl px-3 py-1.5 text-xs font-extrabold bg-white/95 shadow-md transition hover:scale-105" style="color: #13232F;">
+              👁 ${t("btn_preview")}
+            </button>
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="flex items-center justify-between gap-2 text-[11px] font-bold mb-1.5" style="color: var(--nb-muted);">
+              <span>${b.age[state.lang]} • ${b.pages} ${t("pages_lbl")}</span>
+              <span style="color: #C77A00;">★ ${b.rating.toFixed(1)} (${b.reviews})</span>
+            </div>
+            <h3 onclick="openBookModal('${b.id}')" class="text-base sm:text-lg font-black leading-snug cursor-pointer hover:opacity-80 mb-1">${b.title[state.lang]}</h3>
+            <div class="text-xs font-semibold mb-2.5" style="color: var(--nb-muted);">${b.author[state.lang]}</div>
+            <p class="text-xs leading-relaxed line-clamp-2 mb-3" style="color: var(--nb-muted);">${b.desc[state.lang]}</p>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              ${b.formats.map(f => `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md border" style="background: var(--nb-sand); border-color: var(--nb-border); color: var(--nb-ink);">${f}</span>`).join("")}
+            </div>
+            <div class="mt-auto pt-3 border-t flex items-center justify-between gap-2" style="border-color: var(--nb-border);">
+              <div class="text-lg font-black" style="color: var(--nb-teal);">${fmtPrice(b.priceUSD)}</div>
+              ${owned
+                ? `<button onclick="openBookModal('${b.id}')" class="rounded-xl px-3.5 py-2 text-xs font-extrabold text-white transition hover:opacity-90" style="background: var(--nb-emerald);">${t("btn_owned")}</button>`
+                : inCart
+                  ? `<button onclick="openCart()" class="rounded-xl px-3.5 py-2 text-xs font-extrabold border" style="background: var(--nb-teal-soft); border-color: var(--nb-teal); color: var(--nb-teal);">✓ ${t("btn_in_cart")}</button>`
+                  : `<button onclick="addToCart('${b.id}')" class="nb-btn-primary rounded-xl px-4 py-2 text-xs font-extrabold">${t("btn_add")}</button>`}
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+    }
+
+    // ======= Book Detail & Preview Modal =======
+    function openBookModal(bookId) {
+      const b = BOOKS.find(x => x.id === bookId);
+      if (!b) return;
+      const owned = isOwned(b.id);
+      const inCart = state.cart.includes(b.id);
+      const el = document.getElementById("book-modal-body");
+      el.innerHTML = `
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-extrabold px-3 py-1 rounded-full text-white" style="background: ${b.accent};">${b.badge[state.lang]}</span>
+            ${b.publicDomain ? `<span class="text-xs font-bold px-3 py-1 rounded-full" style="background: var(--nb-emerald-soft); color: var(--nb-emerald);">🌐 ${t("pd_badge")}</span>` : ""}
+          </div>
+          <button onclick="closeBookModal()" class="w-9 h-9 rounded-xl border text-lg font-bold shrink-0" style="border-color: var(--nb-border);">×</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div class="md:col-span-5 space-y-3">
+            <div class="rounded-2xl overflow-hidden shadow-xl border" style="border-color: var(--nb-border);">
+              <img src="${b.poster}" alt="${b.title[state.lang]}" class="w-full aspect-[3/4] object-cover" />
+            </div>
+            <div class="text-center text-xs font-bold" style="color: var(--nb-muted);">${b.formats.join(" • ")} • ${b.pages} ${t("pages_lbl")}</div>
+          </div>
+          <div class="md:col-span-7 flex flex-col">
+            <h2 class="text-2xl font-black leading-snug mb-1">${b.title[state.lang]}</h2>
+            <div class="text-sm font-semibold mb-3" style="color: var(--nb-muted);">${b.author[state.lang]} • <span style="color:#C77A00;">★ ${b.rating} (${b.reviews})</span></div>
+            <p class="text-sm leading-relaxed mb-4" style="color: var(--nb-muted);">${b.desc[state.lang]}</p>
+
+            <!-- Preview Excerpt -->
+            <div class="rounded-2xl p-4 mb-4 border" style="background: var(--nb-sand); border-color: var(--nb-border);">
+              <div class="text-xs font-extrabold mb-1.5" style="color: var(--nb-teal);">📖 ${t("excerpt_lbl")}</div>
+              <p class="text-xs sm:text-sm leading-relaxed">${b.excerpt[state.lang]}</p>
+            </div>
+
+            <!-- Included -->
+            <div class="mb-4">
+              <div class="text-xs font-extrabold mb-2">${t("included_lbl")}:</div>
+              <div class="flex flex-wrap gap-2 text-xs font-bold">
+                <span class="px-2.5 py-1 rounded-lg" style="background: var(--nb-teal-soft); color: var(--nb-teal);">📘 ${t("btn_dl_book")}</span>
+                <span class="px-2.5 py-1 rounded-lg" style="background: var(--nb-gold-soft); color: #9A5B00;">🖼️ ${t("btn_dl_poster")}</span>
+                <span class="px-2.5 py-1 rounded-lg" style="background: var(--nb-emerald-soft); color: var(--nb-emerald);">♻ ${state.lang === "ar" ? "تحديثات مجانية" : "Free Updates"}</span>
+              </div>
+            </div>
+
+            ${b.gutenbergUrl ? `<div class="text-xs mb-4"><a href="${b.gutenbergUrl}" target="_blank" rel="noopener" class="underline font-bold" style="color: var(--nb-teal);">↗ ${t("gutenberg_lbl")}</a></div>` : ""}
+
+            <div class="mt-auto pt-4 border-t space-y-3" style="border-color: var(--nb-border);">
+              ${owned ? `
+                <div class="text-xs font-extrabold" style="color: var(--nb-emerald);">✓ ${state.lang === "ar" ? "تم الدفع وفتح هذا الكتاب بالكامل في مكتبتك!" : "Paid & fully unlocked in your digital library!"}</div>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="downloadBookBundle('${b.id}')" class="nb-btn-primary rounded-xl px-4 py-2.5 text-xs font-extrabold">📦 ${t("btn_dl_bundle")}</button>
+                  <button onclick="downloadBookHTML('${b.id}')" class="nb-btn-teal rounded-xl px-4 py-2.5 text-xs font-extrabold">📘 ${t("btn_dl_book")}</button>
+                  <button onclick="downloadPosterPNG('${b.id}')" class="rounded-xl px-4 py-2.5 text-xs font-extrabold border" style="background: var(--nb-gold-soft); border-color: var(--nb-gold); color: #9A5B00;">🖼 ${t("btn_dl_poster")}</button>
+                </div>
+              ` : `
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div class="text-2xl font-black" style="color: var(--nb-teal);">${fmtPrice(b.priceUSD)}</div>
+                    <div class="text-[11px] font-semibold" style="color: var(--nb-muted);">${t("locked_note")}</div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    ${inCart
+                      ? `<button onclick="closeBookModal(); openCart();" class="nb-btn-teal rounded-xl px-5 py-3 text-sm font-extrabold">🛒 ${t("cart_title")}</button>`
+                      : `<button onclick="addToCart('${b.id}'); closeBookModal(); openCart();" class="nb-btn-primary rounded-xl px-5 py-3 text-sm font-extrabold">${state.lang === "ar" ? "اشترِ الآن وافتح التحميل" : "Buy & Unlock Now"}</button>`}
+                  </div>
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById("book-modal").classList.remove("hidden");
+    }
+
+    function closeBookModal() {
+      document.getElementById("book-modal").classList.add("hidden");
+    }
+
+    // ======= Cart & Promo =======
+    function addToCart(bookId) {
+      if (isOwned(bookId)) {
+        showToast(t("toast_already_owned"), "var(--nb-emerald)");
+        openLibraryModal();
+        return;
+      }
+      if (!state.cart.includes(bookId)) {
+        state.cart.push(bookId);
+        saveState();
+      }
+      const b = BOOKS.find(x => x.id === bookId);
+      showToast(`${t("toast_added")} ${b.title[state.lang]}`, "var(--nb-teal)");
+      updateBadges();
+      renderCatalog();
+      renderCart();
+    }
+
+    function addAllBundle() {
+      const unowned = BOOKS.filter(b => !isOwned(b.id)).map(b => b.id);
+      if (unowned.length === 0) {
+        showToast(t("toast_already_owned"), "var(--nb-emerald)");
+        openLibraryModal();
+        return;
+      }
+      state.cart = unowned;
+      state.promo = "BUNDLE25";
+      saveState();
+      updateBadges();
+      renderCatalog();
+      renderCart();
+      showToast(t("toast_bundle"), "var(--nb-gold)");
+      openCart();
+    }
+
+    function removeFromCart(bookId) {
+      state.cart = state.cart.filter(id => id !== bookId);
+      if (state.cart.length === 0) state.promo = null;
+      saveState();
+      updateBadges();
+      renderCatalog();
+      renderCart();
+    }
+
+    function getCartTotals() {
+      const subtotalUSD = state.cart.reduce((s, id) => {
+        const b = BOOKS.find(x => x.id === id);
+        return s + (b ? b.priceUSD : 0);
+      }, 0);
+      const pct = state.promo && PROMOS[state.promo] ? PROMOS[state.promo].pct : 0;
+      const discountUSD = subtotalUSD * (pct / 100);
+      return { subtotalUSD, discountUSD, totalUSD: Math.max(0, subtotalUSD - discountUSD), pct };
+    }
+
+    function applyPromo() {
+      const raw = (document.getElementById("promo-input").value || "").trim().toUpperCase();
+      const fb = document.getElementById("promo-feedback");
+      if (PROMOS[raw]) {
+        state.promo = raw;
+        fb.textContent = `✓ ${PROMOS[raw].label[state.lang]}`;
+        fb.style.color = "var(--nb-emerald)";
+        fb.classList.remove("hidden");
+        renderCart();
+      } else {
+        fb.textContent = t("toast_promo_bad");
+        fb.style.color = "var(--nb-coral)";
+        fb.classList.remove("hidden");
+      }
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cart-items");
+      const btn = document.getElementById("checkout-open-btn");
+      if (state.cart.length === 0) {
+        container.innerHTML = `<div class="text-center py-12 space-y-3">
+          <div class="text-4xl">🛍️</div>
+          <p class="text-sm font-semibold" style="color: var(--nb-muted);">${t("cart_empty")}</p>
+          <button onclick="addAllBundle()" class="rounded-xl px-4 py-2 text-xs font-extrabold border" style="background: var(--nb-gold-soft); border-color: var(--nb-gold); color: #9A5B00;">${t("bundle_all_btn")}</button>
+        </div>`;
+        btn.disabled = true;
+      } else {
+        btn.disabled = false;
+        container.innerHTML = state.cart.map(id => {
+          const b = BOOKS.find(x => x.id === id);
+          if (!b) return "";
+          return `<div class="flex items-center gap-3 p-2.5 rounded-2xl border" style="background: var(--nb-bg); border-color: var(--nb-border);">
+            <img src="${b.poster}" alt="${b.title[state.lang]}" class="w-14 h-[74px] rounded-xl object-cover shrink-0 shadow-sm" />
+            <div class="flex-1 min-w-0">
+              <div class="text-xs sm:text-sm font-extrabold truncate">${b.title[state.lang]}</div>
+              <div class="text-[11px] font-semibold" style="color: var(--nb-muted);">${b.formats.join(" + ")}</div>
+              <div class="text-xs font-black mt-1" style="color: var(--nb-teal);">${fmtPrice(b.priceUSD)}</div>
+            </div>
+            <button onclick="removeFromCart('${b.id}')" class="w-8 h-8 rounded-lg border text-sm font-bold hover:opacity-70 shrink-0" style="border-color: var(--nb-border);">×</button>
+          </div>`;
+        }).join("");
+      }
+      const { subtotalUSD, discountUSD, totalUSD, pct } = getCartTotals();
+      document.getElementById("cart-subtotal").textContent = fmtPrice(subtotalUSD);
+      document.getElementById("cart-total").textContent = fmtPrice(totalUSD);
+      const discRow = document.getElementById("cart-discount-row");
+      if (discountUSD > 0) {
+        discRow.classList.remove("hidden");
+        document.getElementById("cart-discount-label").textContent = `${state.promo} (-${pct}%)`;
+        document.getElementById("cart-discount").textContent = `-${fmtPrice(discountUSD)}`;
+      } else {
+        discRow.classList.add("hidden");
+      }
+    }
+
+    function openCart() { renderCart(); document.getElementById("cart-drawer").classList.remove("hidden"); }
+    function closeCart() { document.getElementById("cart-drawer").classList.add("hidden"); }
+
+    function updateBadges() {
+      const c = document.getElementById("cart-count");
+      if (c) c.textContent = state.cart.length;
+      const ownedCount = state.owned.length;
+      ["library-badge-nav", "library-badge-mob"].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = ownedCount;
+        el.classList.toggle("hidden", ownedCount === 0);
+      });
+    }
+
+    // ======= Visa / Mastercard Checkout =======
+    function detectCardBrand(num) {
+      const clean = num.replace(/\D/g, "");
+      if (/^4/.test(clean)) return "VISA";
+      if (/^(5[1-5]|222[1-9]|22[3-9]|2[3-6]|27[01]|2720)/.test(clean)) return "MASTERCARD";
+      return "CARD";
+    }
+
+    function luhnCheck(num) {
+      const digits = num.replace(/\D/g, "");
+      if (digits.length < 13 || digits.length > 19) return false;
+      let sum = 0, dbl = false;
+      for (let i = digits.length - 1; i >= 0; i--) {
+        let d = parseInt(digits[i], 10);
+        if (dbl) { d *= 2; if (d > 9) d -= 9; }
+        sum += d; dbl = !dbl;
+      }
+      return sum % 10 === 0;
+    }
+
+    function formatCardNumber(val) {
+      return val.replace(/\D/g, "").slice(0, 16).replace(/(.{4})/g, "$1 ").trim();
+    }
+
+    function openCheckout() {
+      if (state.cart.length === 0) return;
+      closeCart();
+      const { totalUSD } = getCartTotals();
+      const ar = state.lang === "ar";
+      document.getElementById("checkout-body").innerHTML = `
+        <div class="flex items-center justify-between mb-4 pb-3 border-b" style="border-color: var(--nb-border);">
+          <div>
+            <h3 class="text-xl font-black">${ar ? "الدفع الآمن قبل التحميل" : "Secure Payment Before Download"}</h3>
+            <p class="text-xs" style="color: var(--nb-muted);">${ar ? "يدعم جميع بطاقات Visa و Mastercard العالمية" : "Accepts all global Visa & Mastercard cards"}</p>
+          </div>
+          <button onclick="closeCheckout()" class="w-9 h-9 rounded-xl border text-lg font-bold" style="border-color: var(--nb-border);">×</button>
+        </div>
+
+        <!-- Sandbox Notice -->
+        <div class="rounded-2xl p-3 mb-4 text-xs flex flex-wrap items-center justify-between gap-2 border" style="background: var(--nb-gold-soft); border-color: var(--nb-gold); color: #7C4700;">
+          <span>ℹ️ ${ar ? "وضع تجريبي تفاعلي (لن يتم سحب أي مبلغ). جرّب بطاقة الاختبار:" : "Interactive Sandbox Demo (no real charge). Quick-fill test card:"}</span>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="fillDemoCard('visa')" class="px-2.5 py-1 rounded-lg bg-white font-black shadow-sm" style="color: #1434CB;">Visa</button>
+            <button type="button" onclick="fillDemoCard('mc')" class="px-2.5 py-1 rounded-lg bg-white font-black shadow-sm" style="color: #D94626;">Mastercard</button>
+          </div>
+        </div>
+
+        <!-- Live Card Mockup -->
+        <div id="live-card-box" class="nb-card-mockup rounded-2xl p-5 text-white shadow-xl mb-5 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-10 h-7 rounded-md bg-amber-300/85 border border-amber-200"></div>
+            <div id="card-brand-label" class="font-black tracking-widest text-base">VISA / MC</div>
+          </div>
+          <div id="card-preview-num" class="font-mono text-lg sm:text-xl tracking-[0.2em] mb-5" dir="ltr">•••• •••• •••• ••••</div>
+          <div class="flex items-end justify-between text-xs">
+            <div>
+              <div class="opacity-70 text-[10px]">${ar ? "حامل البطاقة" : "CARD HOLDER"}</div>
+              <div id="card-preview-name" class="font-bold uppercase tracking-wider mt-0.5">${ar ? "الاسم الكامل" : "FULL NAME"}</div>
+            </div>
+            <div class="text-end">
+              <div class="opacity-70 text-[10px]">${ar ? "الانتهاء" : "EXPIRES"}</div>
+              <div id="card-preview-exp" class="font-mono font-bold mt-0.5" dir="ltr">MM/YY</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <form id="checkout-form" onsubmit="submitCheckout(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-extrabold mb-1">${ar ? "البريد الإلكتروني لاستلام الكتب والفاتورة" : "Email for Receipt & Download Links"}</label>
+            <input id="chk-email" type="email" required placeholder="name@example.com" class="w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none" style="background: var(--nb-bg); border-color: var(--nb-border); color: var(--nb-ink);" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold mb-1">${ar ? "الاسم كما يظهر على البطاقة" : "Cardholder Name"}</label>
+            <input id="chk-name" type="text" required oninput="updateCardPreview()" placeholder="AMINA BENALI" class="w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none uppercase" style="background: var(--nb-bg); border-color: var(--nb-border); color: var(--nb-ink);" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold mb-1">${ar ? "رقم بطاقة Visa أو Mastercard" : "Visa or Mastercard Number"}</label>
+            <input id="chk-number" type="text" inputmode="numeric" maxlength="19" required dir="ltr" oninput="this.value=formatCardNumber(this.value); updateCardPreview();" placeholder="4242 4242 4242 4242" class="w-full rounded-xl border px-3.5 py-2.5 text-sm font-mono outline-none" style="background: var(--nb-bg); border-color: var(--nb-border); color: var(--nb-ink);" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-extrabold mb-1">${ar ? "تاريخ الانتهاء (MM/YY)" : "Expiry (MM/YY)"}</label>
+              <input id="chk-exp" type="text" inputmode="numeric" maxlength="5" required dir="ltr" oninput="formatExpiry(this); updateCardPreview();" placeholder="08/29" class="w-full rounded-xl border px-3.5 py-2.5 text-sm font-mono outline-none" style="background: var(--nb-bg); border-color: var(--nb-border); color: var(--nb-ink);" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold mb-1">CVV / CVC</label>
+              <input id="chk-cvv" type="password" inputmode="numeric" maxlength="4" required dir="ltr" placeholder="•••" class="w-full rounded-xl border px-3.5 py-2.5 text-sm font-mono outline-none" style="background: var(--nb-bg); border-color: var(--nb-border); color: var(--nb-ink);" />
+            </div>
+          </div>
+          <div id="chk-error" class="hidden rounded-xl p-2.5 text-xs font-bold" style="background: var(--nb-coral-soft); color: var(--nb-coral-dark);"></div>
+          <button type="submit" class="nb-btn-primary w-full rounded-2xl py-3.5 text-sm sm:text-base font-black flex items-center justify-center gap-2 mt-2">
+            <span>🔒</span>
+            <span>${ar ? `ادفع الآن ${fmtPrice(totalUSD)} وافتح التحميل` : `Pay ${fmtPrice(totalUSD)} & Unlock Downloads`}</span>
+          </button>
+        </form>
+      `;
+      document.getElementById("checkout-modal").classList.remove("hidden");
+    }
+
+    function closeCheckout() { document.getElementById("checkout-modal").classList.add("hidden"); }
+
+    function formatExpiry(input) {
+      let v = input.value.replace(/\D/g, "").slice(0, 4);
+      if (v.length >= 3) v = v.slice(0, 2) + "/" + v.slice(2);
+      input.value = v;
+    }
+
+    function fillDemoCard(type) {
+      document.getElementById("chk-email").value = "reader@noorana.books";
+      document.getElementById("chk-name").value = state.lang === "ar" ? "AMINA BENALI" : "CLAIRE MARTIN";
+      document.getElementById("chk-number").value = type === "visa" ? "4242 4242 4242 4242" : "5555 5555 5555 4444";
+      document.getElementById("chk-exp").value = "08/29";
+      document.getElementById("chk-cvv").value = "424";
+      updateCardPreview();
+    }
+
+    function updateCardPreview() {
+      const num = document.getElementById("chk-number").value;
+      const name = document.getElementById("chk-name").value;
+      const exp = document.getElementById("chk-exp").value;
+      const brand = detectCardBrand(num);
+      document.getElementById("card-preview-num").textContent = num || "•••• •••• •••• ••••";
+      document.getElementById("card-preview-name").textContent = name || (state.lang === "ar" ? "الاسم الكامل" : "FULL NAME");
+      document.getElementById("card-preview-exp").textContent = exp || "MM/YY";
+      document.getElementById("card-brand-label").textContent = brand === "CARD" ? "VISA / MC" : brand;
+      document.getElementById("live-card-box").classList.toggle("is-mc", brand === "MASTERCARD");
+    }
+
+    function submitCheckout(e) {
+      e.preventDefault();
+      const ar = state.lang === "ar";
+      const num = document.getElementById("chk-number").value;
+      const exp = document.getElementById("chk-exp").value;
+      const cvv = document.getElementById("chk-cvv").value.replace(/\D/g, "");
+      const email = document.getElementById("chk-email").value.trim();
+      const err = document.getElementById("chk-error");
+
+      if (!luhnCheck(num)) {
+        err.textContent = ar ? "رقم البطاقة غير صحيح. استخدم زر بطاقة الاختبار (Visa/Mastercard)." : "Invalid card number. Try the Visa or Mastercard quick-fill test button.";
+        err.classList.remove("hidden"); return;
+      }
+      if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(exp)) {
+        err.textContent = ar ? "صيغة تاريخ الانتهاء غير صحيحة (MM/YY)." : "Please enter expiry as MM/YY.";
+        err.classList.remove("hidden"); return;
+      }
+      if (cvv.length < 3) {
+        err.textContent = ar ? "رمز CVV يجب أن يكون 3 أو 4 أرقام." : "CVV must be 3 or 4 digits.";
+        err.classList.remove("hidden"); return;
+      }
+      err.classList.add("hidden");
+
+      const brand = detectCardBrand(num);
+      const { totalUSD } = getCartTotals();
+      const purchasedIds = [...state.cart];
+
+      // 3D Secure Simulation
+      document.getElementById("checkout-body").innerHTML = `
+        <div class="py-12 text-center space-y-4">
+          <div class="w-16 h-16 mx-auto rounded-full border-4 border-t-transparent animate-spin" style="border-color: var(--nb-teal); border-top-color: transparent;"></div>
+          <h3 class="text-xl font-black">${ar ? `جاري التحقق الآمن عبر 3D Secure (${brand})...` : `Verifying securely via 3D Secure (${brand})...`}</h3>
+          <p class="text-xs sm:text-sm" style="color: var(--nb-muted);">${ar ? "لا تغلق هذه النافذة، سيتم فتح كتبك وبوستراتك فوراً." : "Please wait a moment while your books and HD posters unlock."}</p>
+        </div>
+      `;
+
+      setTimeout(() => {
+        const orderId = "NB-" + Date.now().toString().slice(-6);
+        const dateStr = new Date().toLocaleDateString(ar ? "ar-EG" : "en-US");
+        purchasedIds.forEach(id => {
+          if (!isOwned(id)) state.owned.push({ bookId: id, orderId, date: dateStr });
+        });
+        state.cart = [];
+        state.promo = null;
+        saveState();
+        updateBadges();
+        renderCatalog();
+        renderCart();
+
+        const unlockedBooks = purchasedIds.map(id => BOOKS.find(b => b.id === id)).filter(Boolean);
+        document.getElementById("checkout-body").innerHTML = `
+          <div class="text-center space-y-3 mb-5">
+            <div class="w-16 h-16 mx-auto rounded-full flex items-center justify-center text-3xl text-white" style="background: var(--nb-emerald);">✓</div>
+            <h3 class="text-2xl font-black">${ar ? "تم الدفع بنجاح! كتبك جاهزة للتحميل" : "Payment Confirmed! Ready to Download"}</h3>
+            <p class="text-xs sm:text-sm" style="color: var(--nb-muted);">${ar ? `رقم الطلب: ${orderId} • أُرسل الإيصال إلى ${email} • المبلغ: ${fmtPrice(totalUSD)}` : `Order #${orderId} • Receipt sent to ${email} • Paid: ${fmtPrice(totalUSD)}`}</p>
+          </div>
+          <div class="space-y-2.5 max-h-60 overflow-y-auto nb-scrollbar mb-5">
+            ${unlockedBooks.map(b => `
+              <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl border" style="background: var(--nb-bg); border-color: var(--nb-border);">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="${b.poster}" class="w-11 h-14 rounded-lg object-cover shrink-0" />
+                  <div class="min-w-0">
+                    <div class="text-xs sm:text-sm font-extrabold truncate">${b.title[state.lang]}</div>
+                    <div class="text-[11px]" style="color: var(--nb-emerald);">✓ ${ar ? "الكتاب + البوستر مفتوحان" : "Book + HD Poster Unlocked"}</div>
+                  </div>
+                </div>
+                <div class="flex gap-1.5">
+                  <button onclick="downloadBookHTML('${b.id}')" class="nb-btn-teal rounded-lg px-2.5 py-1.5 text-[11px] font-extrabold">📘 ${ar ? "الكتاب" : "Book"}</button>
+                  <button onclick="downloadPosterPNG('${b.id}')" class="rounded-lg px-2.5 py-1.5 text-[11px] font-extrabold border" style="background: var(--nb-gold-soft); border-color: var(--nb-gold); color: #9A5B00;">🖼 ${ar ? "البوستر" : "Poster"}</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="flex flex-wrap justify-center gap-2.5">
+            <button onclick="downloadAllUnlocked()" class="nb-btn-primary rounded-2xl px-5 py-3 text-sm font-black">📦 ${ar ? "تحميل جميع الكتب والبوسترات" : "Download All Books & Posters"}</button>
+            <button onclick="closeCheckout(); openLibraryModal();" class="rounded-2xl px-5 py-3 text-sm font-bold border" style="border-color: var(--nb-border);">${t("nav_library")}</button>
+          </div>
+        `;
+      }, 1450);
+    }
+
+    // ======= My Library Modal =======
+    function openLibraryModal() {
+      const box = document.getElementById("library-content");
+      const ar = state.lang === "ar";
+      if (state.owned.length === 0) {
+        box.innerHTML = `<div class="text-center py-12 space-y-3">
+          <div class="text-5xl">📚</div>
+          <p class="text-sm font-semibold max-w-md mx-auto" style="color: var(--nb-muted);">${t("lib_empty")}</p>
+          <button onclick="closeLibraryModal(); setCategory('all', true);" class="nb-btn-primary rounded-2xl px-5 py-2.5 text-sm font-extrabold">${t("lib_explore")}</button>
+        </div>`;
+      } else {
+        box.innerHTML = `
+          <div class="flex justify-end mb-4">
+            <button onclick="downloadAllUnlocked()" class="nb-btn-primary rounded-xl px-4 py-2 text-xs font-extrabold">📦 ${ar ? "تحميل كل ما في مكتبتي" : "Download All My Books + Posters"}</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${state.owned.map(item => {
+              const b = BOOKS.find(x => x.id === item.bookId);
+              if (!b) return "";
+              return `<div class="flex gap-3 p-3.5 rounded-2xl border" style="background: var(--nb-bg); border-color: var(--nb-border);">
+                <img src="${b.poster}" alt="${b.title[state.lang]}" class="w-20 h-28 rounded-xl object-cover shrink-0 shadow-sm" />
+                <div class="flex-1 min-w-0 flex flex-col">
+                  <div class="text-sm font-black leading-snug line-clamp-2">${b.title[state.lang]}</div>
+                  <div class="text-[11px] font-semibold mt-0.5" style="color: var(--nb-muted);">${item.orderId} • ${item.date}</div>
+                  <div class="mt-auto pt-2 flex flex-wrap gap-1.5">
+                    <button onclick="downloadBookHTML('${b.id}')" class="nb-btn-teal rounded-lg px-2.5 py-1.5 text-[11px] font-extrabold">📘 ${ar ? "الكتاب" : "Book"}</button>
+                    <button onclick="downloadPosterPNG('${b.id}')" class="rounded-lg px-2.5 py-1.5 text-[11px] font-extrabold border" style="background: var(--nb-gold-soft); border-color: var(--nb-gold); color: #9A5B00;">🖼 ${ar ? "بوستر HD" : "HD Poster"}</button>
+                  </div>
+                </div>
+              </div>`;
+            }).join("")}
+          </div>
+        `;
+      }
+      document.getElementById("library-modal").classList.remove("hidden");
+    }
+
+    function closeLibraryModal() { document.getElementById("library-modal").classList.add("hidden"); }
+
+    // ======= Real Client-Side File Downloads (HD Poster PNG + Printable Digital Book HTML) =======
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function downloadPosterPNG(bookId) {
+      const b = BOOKS.find(x => x.id === bookId);
+      if (!b) return;
+      showToast(t("toast_dl_poster"), "var(--nb-gold)");
+      const canvas = document.createElement("canvas");
+      canvas.width = 900;
+      canvas.height = 1280;
+      const ctx = canvas.getContext("2d");
+
+      // Warm ivory editorial poster frame
+      ctx.fillStyle = "#FFFDF8";
+      ctx.fillRect(0, 0, 900, 1280);
+      ctx.strokeStyle = b.accent;
+      ctx.lineWidth = 10;
+      ctx.strokeRect(24, 24, 852, 1232);
+
+      const img = new Image();
+      img.onload = () => {
+        ctx.drawImage(img, 54, 54, 792, 1020);
+        ctx.fillStyle = "#13232F";
+        ctx.textAlign = "center";
+        ctx.font = "bold 36px system-ui, 'Segoe UI', Arial, sans-serif";
+        ctx.fillText(b.title[state.lang], 450, 1140, 780);
+        ctx.fillStyle = "#516370";
+        ctx.font = "600 24px system-ui, 'Segoe UI', Arial, sans-serif";
+        ctx.fillText(`${b.author[state.lang]}  •  Noorana Books`, 450, 1188, 780);
+        ctx.fillStyle = b.accent;
+        ctx.font = "bold 18px system-ui, Arial, sans-serif";
+        ctx.fillText("HD COLLECTOR POSTER  •  PRINT READY", 450, 1226);
+        canvas.toBlob(blob => {
+          if (blob) triggerDownload(blob, `${b.id}-poster-HD.png`);
+        }, "image/png");
+      };
+      img.src = b.poster;
+    }
+
+    function downloadBookHTML(bookId) {
+      const b = BOOKS.find(x => x.id === bookId);
+      if (!b) return;
+      showToast(t("toast_dl_book"), "var(--nb-teal)");
+      const ar = state.lang === "ar";
+      const htmlDoc = `<!DOCTYPE html>
+<html lang="${state.lang}" dir="${ar ? "rtl" : "ltr"}">
+<head>
+  <meta charset="UTF-8" />
+  <title>${b.title[state.lang]} — Noorana Books</title>
+  <style>
+    body { font-family: 'Cairo','Segoe UI',system-ui,sans-serif; margin: 0; background: #FFFDF8; color: #13232F; line-height: 1.85; }
+    .page { max-width: 780px; margin: 32px auto; background: #fff; border: 2px solid #E8DFCE; border-radius: 24px; padding: 48px; page-break-after: always; }
+    .poster { width: 100%; max-width: 440px; border-radius: 18px; display: block; margin: 0 auto 24px; box-shadow: 0 18px 40px -12px rgba(0,0,0,0.25); }
+    .badge { display: inline-block; background: ${b.accent}; color: #fff; padding: 6px 16px; border-radius: 99px; font-weight: 800; font-size: 13px; }
+    .coloring-box { border: 3px dashed #13232F; border-radius: 20px; padding: 28px; text-align: center; margin-top: 24px; background: #fff; }
+    @media print { body { background: #fff; } .page { border: none; margin: 0; border-radius: 0; } .no-print { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="page" style="text-align:center;">
+    <button class="no-print" onclick="window.print()" style="background:${b.accent};color:#fff;border:0;padding:10px 20px;border-radius:12px;font-weight:800;cursor:pointer;margin-bottom:20px;">🖨 ${ar ? "طباعة / حفظ كـ PDF" : "Print / Save as PDF"}</button>
+    <img src="${b.poster}" class="poster" alt="${b.title[state.lang]}" />
+    <span class="badge">${b.badge[state.lang]}</span>
+    <h1 style="margin:14px 0 6px;font-size:32px;">${b.title[state.lang]}</h1>
+    <p style="color:#516370;font-weight:700;margin:0 0 16px;">${b.author[state.lang]} • ${b.age[state.lang]} • ${b.pages} ${ar ? "صفحة" : "pages"}</p>
+    <p style="max-width:560px;margin:0 auto;">${b.desc[state.lang]}</p>
+    ${b.gutenbergUrl ? `<p style="margin-top:18px;"><a href="${b.gutenbergUrl}" style="color:${b.accent};font-weight:800;">${ar ? "رابط النص الكامل العالمي (Public Domain)" : "Full Public-Domain Edition Link"}</a></p>` : ""}
+  </div>
+  <div class="page">
+    <h2 style="color:${b.accent};margin-top:0;">${ar ? "الفصل الأول / مقتطف القراءة" : "Chapter 1 / Featured Reading"}</h2>
+    <p style="font-size:18px;">${b.excerpt[state.lang]}</p>
+    ${b.category === "coloring" ? `
+    <div class="coloring-box">
+      <h3>${ar ? "صفحة تلوين قابلة للطباعة (A4)" : "Printable A4 Coloring Sheet"}</h3>
+      <svg viewBox="0 0 420 260" style="width:100%;max-width:460px;">
+        <circle cx="340" cy="52" r="28" fill="#fff" stroke="#13232F" stroke-width="4"/>
+        <path d="M0 205 Q120 155 240 205 T420 190 V260 H0 Z" fill="#fff" stroke="#13232F" stroke-width="4"/>
+        <g transform="translate(175,105)">
+          <rect x="-14" y="55" width="28" height="20" rx="4" fill="#fff" stroke="#13232F" stroke-width="3.5"/>
+          <path d="M0 -52 C44 -52 60 -18 50 18 C42 36 22 46 12 46 L-12 46 C-22 46 -42 36 -50 18 C-60 -18 -44 -52 0 -52 Z" fill="#fff" stroke="#13232F" stroke-width="4"/>
+          <path d="M-50 -4 Q0 14 50 -4" fill="none" stroke="#13232F" stroke-width="3"/>
+          <line x1="0" y1="-52" x2="0" y2="46" stroke="#13232F" stroke-width="3"/>
+        </g>
+        <g transform="translate(300,192)">
+          <ellipse cx="0" cy="18" rx="22" ry="26" fill="#fff" stroke="#13232F" stroke-width="3.5"/>
+          <polygon points="-16,-8 -28,-38 -4,-14" fill="#fff" stroke="#13232F" stroke-width="3.5"/>
+          <polygon points="16,-8 28,-38 4,-14" fill="#fff" stroke="#13232F" stroke-width="3.5"/>
+          <ellipse cx="0" cy="-2" rx="22" ry="16" fill="#fff" stroke="#13232F" stroke-width="3.5"/>
+          <circle cx="-8" cy="-4" r="3" fill="#13232F"/><circle cx="8" cy="-4" r="3" fill="#13232F"/>
+        </g>
+      </svg>
+    </div>` : ""}
+    <hr style="margin:36px 0;border:none;border-top:1px solid #E8DFCE;"/>
+    <p style="font-size:13px;color:#516370;text-align:center;">© 2026 Noorana Books — ${ar ? "شكراً لدعمك القراءة والإبداع العالمي" : "Thank you for supporting global reading & creativity"}</p>
+  </div>
+</body>
+</html>`;
+      triggerDownload(new Blob([htmlDoc], { type: "text/html;charset=utf-8" }), `${b.id}-noorana-book.html`);
+    }
+
+    function downloadBookBundle(bookId) {
+      downloadBookHTML(bookId);
+      setTimeout(() => downloadPosterPNG(bookId), 350);
+    }
+
+    function downloadAllUnlocked() {
+      state.owned.forEach((item, idx) => {
+        setTimeout(() => {
+          downloadBookHTML(item.bookId);
+          setTimeout(() => downloadPosterPNG(item.bookId), 260);
+        }, idx * 750);
+      });
+    }
+
+    // ======= Interactive Coloring Studio =======
+    function initColoringStudio() {
+      const palette = document.getElementById("color-palette");
+      palette.innerHTML = STUDIO_COLORS.map(c => {
+        const active = state.activeColor === c.hex;
+        return `<button onclick="pickStudioColor('${c.hex}')" title="${c.name}"
+          class="w-9 h-9 rounded-full border-2 transition transform hover:scale-110 ${active ? 'scale-110 ring-2 ring-offset-2' : ''}"
+          style="background: ${c.hex}; border-color: ${c.hex === '#FFFFFF' ? '#94A3B8' : '#FFFFFF'};"></button>`;
+      }).join("");
+
+      document.querySelectorAll("#coloring-svg .nb-color-region").forEach(el => {
+        el.onclick = () => el.setAttribute("fill", state.activeColor);
+      });
+    }
+
+    function pickStudioColor(hex) {
+      state.activeColor = hex;
+      initColoringStudio();
+    }
+
+    function resetColoring() {
+      document.querySelectorAll("#coloring-svg .nb-color-region").forEach(el => {
+        el.setAttribute("fill", el.getAttribute("data-orig") || "#FFFFFF");
+      });
+    }
+
+    function downloadColoringArt() {
+      const svg = document.getElementById("coloring-svg");
+      const xml = new XMLSerializer().serializeToString(svg);
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 840; canvas.height = 680;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, 840, 680);
+        ctx.drawImage(img, 0, 0, 840, 680);
+        canvas.toBlob(blob => {
+          if (blob) {
+            triggerDownload(blob, "noorana-my-coloring-art.png");
+            showToast(t("toast_dl_art"), "var(--nb-emerald)");
+          }
+        }, "image/png");
+      };
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml);
+    }
+
+    // ======= Reviews, FAQs & Newsletter =======
+    function renderReviews() {
+      document.getElementById("reviews-grid").innerHTML = REVIEWS.map(r => `
+        <div class="nb-card rounded-3xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="text-sm mb-2" style="color: var(--nb-gold);">★★★★★</div>
+            <p class="text-xs sm:text-sm leading-relaxed mb-4">"${r.text[state.lang]}"</p>
+          </div>
+          <div class="pt-3 border-t" style="border-color: var(--nb-border);">
+            <div class="text-sm font-extrabold">${r.name[state.lang]}</div>
+            <div class="text-[11px]" style="color: var(--nb-muted);">${r.loc[state.lang]}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderFaqs() {
+      document.getElementById("faq-list").innerHTML = FAQS.map((f, i) => `
+        <details class="nb-card rounded-2xl p-4 group" ${i === 0 ? "open" : ""}>
+          <summary class="font-extrabold text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-2">
+            <span>${f.q[state.lang]}</span>
+            <span class="text-lg transition group-open:rotate-45" style="color: var(--nb-teal);">+</span>
+          </summary>
+          <p class="text-xs sm:text-sm leading-relaxed mt-3 pt-3 border-t" style="color: var(--nb-muted); border-color: var(--nb-border);">${f.a[state.lang]}</p>
+        </details>
+      `).join("");
+    }
+
+    function subscribeNewsletter(e) {
+      e.preventDefault();
+      document.getElementById("news-email").value = "";
+      const msg = document.getElementById("news-msg");
+      msg.textContent = t("news_ok");
+      msg.classList.remove("hidden");
+    }
+
+    // ======= Boot =======
+    initColoringStudio();
+    applyTranslations();
+  </script>
+</body>
+</html>

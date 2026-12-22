@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <rect width="600" height="800" fill="#FFFDF7"/>
+  <!-- Confetti dots -->
+  <g opacity="0.85">
+    <circle cx="72" cy="92" r="18" fill="#F25C3B"/>
+    <circle cx="520" cy="110" r="24" fill="#179E68"/>
+    <circle cx="115" cy="700" r="20" fill="#0E7C7B"/>
+    <circle cx="508" cy="692" r="26" fill="#F5A623"/>
+    <circle cx="300" cy="72" r="12" fill="#D9487A"/>
+    <polygon points="465,248 480,278 450,278" fill="#F5A623"/>
+    <polygon points="95,310 112,338 78,338" fill="#D9487A"/>
+    <circle cx="535" cy="445" r="14" fill="#2BB5B8"/>
+    <circle cx="58" cy="520" r="16" fill="#F5A623"/>
+  </g>
+  <!-- Big Playful Block Grid (Arabic + English Letters) -->
+  <g transform="translate(86,155)">
+    <!-- Block 1: Teal A -->
+    <rect x="0" y="0" width="198" height="198" rx="34" fill="#0E7C7B" transform="rotate(-5 99 99)"/>
+    <rect x="14" y="14" width="170" height="170" rx="26" fill="none" stroke="#FFFDF7" stroke-width="4" stroke-dasharray="10 8" transform="rotate(-5 99 99)"/>
+    <text x="99" y="138" text-anchor="middle" font-family="system-ui, Arial, sans-serif" font-weight="900" font-size="118" fill="#FFFDF7" transform="rotate(-5 99 99)">A</text>
+  </g>
+  <g transform="translate(314,175)">
+    <!-- Block 2: Coral Alif -->
+    <rect x="0" y="0" width="198" height="198" rx="34" fill="#F25C3B" transform="rotate(6 99 99)"/>
+    <rect x="14" y="14" width="170" height="170" rx="26" fill="none" stroke="#FFFDF7" stroke-width="4" stroke-dasharray="10 8" transform="rotate(6 99 99)"/>
+    <text x="99" y="138" text-anchor="middle" font-family="system-ui, Arial, sans-serif" font-weight="900" font-size="122" fill="#FFFDF7" transform="rotate(6 99 99)">أ</text>
+  </g>
+  <g transform="translate(96,396)">
+    <!-- Block 3: Marigold Outline B (to color!) -->
+    <rect x="0" y="0" width="198" height="198" rx="34" fill="#FEF6E4" stroke="#13232F" stroke-width="6" transform="rotate(4 99 99)"/>
+    <text x="99" y="138" text-anchor="middle" font-family="system-ui, Arial, sans-serif" font-weight="900" font-size="118" fill="#FFFFFF" stroke="#13232F" stroke-width="6" transform="rotate(4 99 99)">B</text>
+  </g>
+  <g transform="translate(312,406)">
+    <!-- Block 4: Emerald 123 / Ba -->
+    <rect x="0" y="0" width="198" height="198" rx="34" fill="#179E68" transform="rotate(-6 99 99)"/>
+    <rect x="14" y="14" width="170" height="170" rx="26" fill="none" stroke="#FFFDF7" stroke-width="4" stroke-dasharray="10 8" transform="rotate(-6 99 99)"/>
+    <text x="99" y="132" text-anchor="middle" font-family="system-ui, Arial, sans-serif" font-weight="900" font-size="108" fill="#FFFDF7" transform="rotate(-6 99 99)">ب</text>
+  </g>
+  <!-- Bottom colored pencils fanned out -->
+  <g transform="translate(300,725)">
+    <g transform="rotate(-24)">
+      <rect x="-18" y="-110" width="36" height="130" rx="6" fill="#0E7C7B"/>
+      <polygon points="-18,-110 18,-110 0,-152" fill="#F5D3A8"/>
+      <polygon points="-6,-138 6,-138 0,-152" fill="#0E7C7B"/>
+    </g>
+    <g transform="rotate(-8)">
+      <rect x="-18" y="-115" width="36" height="135" rx="6" fill="#F25C3B"/>
+      <polygon points="-18,-115 18,-115 0,-158" fill="#F5D3A8"/>
+      <polygon points="-6,-144 6,-144 0,-158" fill="#F25C3B"/>
+    </g>
+    <g transform="rotate(8)">
+      <rect x="-18" y="-115" width="36" height="135" rx="6" fill="#F5A623"/>
+      <polygon points="-18,-115 18,-115 0,-158" fill="#F5D3A8"/>
+      <polygon points="-6,-144 6,-144 0,-158" fill="#F5A623"/>
+    </g>
+    <g transform="rotate(24)">
+      <rect x="-18" y="-110" width="36" height="130" rx="6" fill="#D9487A"/>
+      <polygon points="-18,-110 18,-110 0,-152" fill="#F5D3A8"/>
+      <polygon points="-6,-138 6,-138 0,-152" fill="#D9487A"/>
+    </g>
+  </g>
+  <!-- Crisp dashed frame -->
+  <rect x="22" y="22" width="556" height="756" rx="28" fill="none" stroke="#13232F" stroke-width="5" stroke-dasharray="16 12" opacity="0.22"/>
+</svg>

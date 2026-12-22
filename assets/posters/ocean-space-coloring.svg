@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="cosmos" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0E4E6E"/>
+      <stop offset="52%" stop-color="#0E7C7B"/>
+      <stop offset="100%" stop-color="#179E68"/>
+    </linearGradient>
+    <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#13A59E"/>
+      <stop offset="100%" stop-color="#0A5C6B"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#cosmos)"/>
+  <!-- Stars -->
+  <g fill="#FFE07A">
+    <circle cx="88" cy="96" r="5"/><circle cx="194" cy="64" r="4"/>
+    <circle cx="468" cy="92" r="6"/><circle cx="520" cy="212" r="4"/>
+    <circle cx="72" cy="240" r="6"/><circle cx="385" cy="145" r="3.5"/>
+    <path d="M135 155 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5 z"/>
+    <path d="M472 285 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4 z" fill="#FFFDF6"/>
+  </g>
+  <!-- Ringed Planet -->
+  <g transform="translate(185,220)">
+    <ellipse cx="0" cy="0" rx="118" ry="30" fill="none" stroke="#FFE07A" stroke-width="14" transform="rotate(-18)"/>
+    <circle r="68" fill="#F25C3B"/>
+    <path d="M-56 -28 Q0 -6 56 -28" stroke="#F5A623" stroke-width="10" fill="none" opacity="0.8"/>
+    <path d="M-66 8 Q0 28 66 8" stroke="#D9487A" stroke-width="9" fill="none" opacity="0.8"/>
+    <path d="M-112 36 Q0 2 112 -36" stroke="#FFE07A" stroke-width="14" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- Playful White Line-Art Rocket (coloring motif!) -->
+  <g transform="translate(425,195) rotate(22)">
+    <path d="M-24 68 L-52 96 L-24 88 Z" fill="#F25C3B" stroke="#13232F" stroke-width="4"/>
+    <path d="M24 68 L52 96 L24 88 Z" fill="#F25C3B" stroke="#13232F" stroke-width="4"/>
+    <path d="M0 -84 C36 -48 36 32 28 78 L-28 78 C-36 32 -36 -48 0 -84 Z" fill="#FFFDF6" stroke="#13232F" stroke-width="5"/>
+    <path d="M0 -84 C16 -66 24 -44 26 -24 L-26 -24 C-24 -44 -16 -66 0 -84 Z" fill="#F5A623" stroke="#13232F" stroke-width="4"/>
+    <circle cx="0" cy="14" r="18" fill="#2BB5B8" stroke="#13232F" stroke-width="4"/>
+    <circle cx="-5" cy="8" r="5" fill="#FFFDF6" opacity="0.8"/>
+    <!-- Flame -->
+    <path d="M-14 82 Q0 132 14 82 Z" fill="#F5A623"/>
+    <path d="M-7 82 Q0 112 7 82 Z" fill="#FFFDF6"/>
+  </g>
+  <!-- Dividing wave line transitioning from Space to Ocean -->
+  <path d="M0 438 Q100 398 200 438 T400 438 T600 438 V800 H0 Z" fill="url(#deep)"/>
+  <path d="M0 438 Q100 398 200 438 T400 438 T600 438" fill="none" stroke="#FFFDF6" stroke-width="6" stroke-dasharray="12 10"/>
+  <!-- Bubbles -->
+  <g fill="none" stroke="#FFFDF6" stroke-width="3" opacity="0.65">
+    <circle cx="115" cy="520" r="18"/><circle cx="145" cy="482" r="9"/>
+    <circle cx="485" cy="535" r="22"/><circle cx="452" cy="492" r="11"/>
+    <circle cx="315" cy="500" r="7"/>
+  </g>
+  <!-- Half-Colored / Half Line-Art Sea Turtle -->
+  <g transform="translate(300,595)">
+    <!-- Flippers -->
+    <ellipse cx="-82" cy="-34" rx="54" ry="22" fill="#FFFDF6" stroke="#13232F" stroke-width="5" transform="rotate(-24 -82 -34)"/>
+    <ellipse cx="82" cy="-34" rx="54" ry="22" fill="#F5A623" stroke="#13232F" stroke-width="5" transform="rotate(24 82 -34)"/>
+    <ellipse cx="-66" cy="58" rx="34" ry="16" fill="#FFFDF6" stroke="#13232F" stroke-width="5" transform="rotate(28 -66 58)"/>
+    <ellipse cx="66" cy="58" rx="34" ry="16" fill="#179E68" stroke="#13232F" stroke-width="5" transform="rotate(-28 66 58)"/>
+    <!-- Head -->
+    <circle cx="0" cy="-98" r="28" fill="#24B57D" stroke="#13232F" stroke-width="5"/>
+    <circle cx="-10" cy="-106" r="4.5" fill="#13232F"/>
+    <circle cx="10" cy="-106" r="4.5" fill="#13232F"/>
+    <path d="M-8 -88 Q0 -80 8 -88" stroke="#13232F" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <!-- Shell (Left white line-art, Right vibrant!) -->
+    <path d="M0 -76 C-56 -76 -84 -32 -84 12 C-84 56 -48 82 0 82 Z" fill="#FFFDF6" stroke="#13232F" stroke-width="5"/>
+    <path d="M0 -76 C56 -76 84 -32 84 12 C84 56 48 82 0 82 Z" fill="#179E68" stroke="#13232F" stroke-width="5"/>
+    <!-- Shell hex pattern -->
+    <polygon points="0,-40 34,-18 34,24 0,44 -34,24 -34,-18" fill="none" stroke="#13232F" stroke-width="4"/>
+    <polygon points="0,-40 34,-18 34,24 0,44" fill="#F5A623" stroke="#13232F" stroke-width="4"/>
+    <!-- Split line -->
+    <line x1="0" y1="-82" x2="0" y2="88" stroke="#FFFDF6" stroke-width="3" stroke-dasharray="6 6"/>
+  </g>
+  <!-- Coral reef bottom -->
+  <g transform="translate(0,715)">
+    <path d="M40 85 V25 Q40 0 60 0 Q72 0 72 25 V48 Q72 20 96 20 Q112 20 112 45 V85 Z" fill="#F25C3B"/>
+    <path d="M492 85 V30 Q492 5 516 5 Q532 5 532 30 V52 Q532 28 556 28 Q572 28 572 52 V85 Z" fill="#D9487A"/>
+    <path d="M0 85 Q150 48 300 85 T600 85 Z" fill="#FFE07A" opacity="0.35"/>
+  </g>
+  <rect x="20" y="20" width="560" height="760" rx="24" fill="none" stroke="#FFFDF6" stroke-width="3" opacity="0.4"/>
+</svg>

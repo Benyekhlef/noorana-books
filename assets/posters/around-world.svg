@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B7A8A"/>
+      <stop offset="52%" stop-color="#2BB5B8"/>
+      <stop offset="100%" stop-color="#FCE6B4"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE07A"/>
+      <stop offset="100%" stop-color="#F59B23"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0D6E7D"/>
+      <stop offset="100%" stop-color="#084857"/>
+    </linearGradient>
+  </defs>
+  <!-- Sky -->
+  <rect width="600" height="800" fill="url(#sky)"/>
+  <!-- Sun -->
+  <circle cx="465" cy="185" r="78" fill="url(#sun)"/>
+  <circle cx="465" cy="185" r="102" fill="#FFE07A" opacity="0.22"/>
+  <!-- Stars / subtle compass rays -->
+  <g stroke="#FFF7DF" stroke-width="1.5" opacity="0.28">
+    <line x1="300" y1="0" x2="300" y2="800"/>
+    <line x1="0" y1="260" x2="600" y2="260"/>
+    <circle cx="300" cy="260" r="215" fill="none" stroke-dasharray="6 8"/>
+    <circle cx="300" cy="260" r="265" fill="none" stroke-dasharray="2 10"/>
+  </g>
+  <!-- Soft clouds -->
+  <g fill="#FFFDF6" opacity="0.9">
+    <path d="M40 245 Q65 215 100 225 Q125 198 165 212 Q195 218 195 245 Z"/>
+    <path d="M380 315 Q405 288 438 296 Q465 272 505 285 Q535 292 535 315 Z"/>
+    <path d="M75 410 Q95 390 122 396 Q142 378 168 390 Q186 396 186 410 Z" opacity="0.7"/>
+  </g>
+  <!-- Distant Eiffel silhouette -->
+  <g fill="#125563" opacity="0.55" transform="translate(80,445)">
+    <path d="M28 0 L34 65 L48 125 L36 125 L31 90 L25 90 L20 125 L8 125 L22 65 Z"/>
+    <rect x="14" y="72" width="28" height="6" rx="2"/>
+  </g>
+  <!-- Pyramids -->
+  <g transform="translate(360,468)">
+    <polygon points="0,102 92,0 184,102" fill="#E89D3C"/>
+    <polygon points="92,0 184,102 108,102" fill="#C97C24"/>
+    <polygon points="105,102 162,38 220,102" fill="#F2B857"/>
+    <polygon points="162,38 220,102 174,102" fill="#D48B2D"/>
+  </g>
+  <!-- Ocean waves -->
+  <path d="M0 568 Q90 548 180 568 T360 568 T540 568 T600 568 V800 H0 Z" fill="url(#sea)"/>
+  <path d="M0 605 Q100 584 200 605 T400 605 T600 605 V800 H0 Z" fill="#0B5C6C"/>
+  <path d="M0 648 Q85 628 170 648 T340 648 T510 648 T600 648 V800 H0 Z" fill="#179E68" opacity="0.32"/>
+  <!-- Steamship -->
+  <g transform="translate(105,536)">
+    <path d="M0 32 L118 32 L106 54 L14 54 Z" fill="#13232F"/>
+    <rect x="28" y="14" width="54" height="18" rx="3" fill="#FFFDF6"/>
+    <rect x="44" y="-8" width="12" height="22" fill="#F25C3B"/>
+    <rect x="64" y="-4" width="12" height="18" fill="#F25C3B"/>
+    <circle cx="50" cy="23" r="3" fill="#0E7C7B"/>
+    <circle cx="62" cy="23" r="3" fill="#0E7C7B"/>
+    <path d="M48 -14 Q36 -28 24 -24" stroke="#FFFDF6" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8"/>
+  </g>
+  <!-- Hot Air Balloon -->
+  <g transform="translate(300,260)">
+    <!-- Ropes -->
+    <line x1="-26" y1="88" x2="-16" y2="128" stroke="#6E4627" stroke-width="2.5"/>
+    <line x1="26" y1="88" x2="16" y2="128" stroke="#6E4627" stroke-width="2.5"/>
+    <line x1="-10" y1="94" x2="-8" y2="128" stroke="#6E4627" stroke-width="2"/>
+    <line x1="10" y1="94" x2="8" y2="128" stroke="#6E4627" stroke-width="2"/>
+    <!-- Basket -->
+    <rect x="-24" y="126" width="48" height="36" rx="6" fill="#C97C24" stroke="#7A4614" stroke-width="3"/>
+    <line x1="-24" y1="138" x2="24" y2="138" stroke="#7A4614" stroke-width="2"/>
+    <line x1="-24" y1="150" x2="24" y2="150" stroke="#7A4614" stroke-width="2"/>
+    <!-- Balloon body -->
+    <path d="M0 -138 C98 -138 142 -66 120 14 C105 64 56 96 28 96 L-28 96 C-56 96 -105 64 -120 14 C-142 -66 -98 -138 0 -138 Z" fill="#FFFDF6"/>
+    <!-- Colored stripes -->
+    <path d="M0 -138 C64 -138 92 -66 78 14 C68 64 36 96 18 96 L-18 96 C-36 96 -68 64 -78 14 C-92 -66 -64 -138 0 -138 Z" fill="#F25C3B"/>
+    <path d="M0 -138 C32 -138 46 -66 40 14 C34 64 18 96 9 96 L-9 96 C-18 96 -34 64 -40 14 C-46 -66 -32 -138 0 -138 Z" fill="#F5A623"/>
+    <path d="M-120 14 C-142 -66 -98 -138 0 -138 C-42 -138 -74 -66 -62 14 C-54 64 -30 96 -18 96 L-28 96 C-56 96 -105 64 -120 14 Z" fill="#0E7C7B"/>
+    <path d="M120 14 C142 -66 98 -138 0 -138 C42 -138 74 -66 62 14 C54 64 30 96 18 96 L28 96 C56 96 105 64 120 14 Z" fill="#179E68"/>
+    <!-- Horizontal decorative band -->
+    <path d="M-126 -18 Q0 12 126 -18 L120 12 Q0 42 -120 12 Z" fill="#FFFDF6"/>
+    <path d="M-122 -5 Q0 24 122 -5" stroke="#D9487A" stroke-width="5" stroke-dasharray="10 10" fill="none"/>
+    <!-- Rim -->
+    <rect x="-32" y="88" width="64" height="10" rx="5" fill="#13232F"/>
+  </g>
+  <!-- Compass rose foreground bottom-center -->
+  <g transform="translate(300,695)">
+    <circle r="54" fill="#FFFDF6" opacity="0.14"/>
+    <circle r="44" fill="none" stroke="#FFE07A" stroke-width="2.5"/>
+    <polygon points="0,-42 10,-10 0,0 -10,-10" fill="#FFE07A"/>
+    <polygon points="0,42 10,10 0,0 -10,10" fill="#F25C3B"/>
+    <polygon points="-42,0 -10,-10 0,0 -10,10" fill="#FFFDF6"/>
+    <polygon points="42,0 10,-10 0,0 10,10" fill="#FFFDF6"/>
+    <circle r="7" fill="#0B5C6C" stroke="#FFE07A" stroke-width="2"/>
+  </g>
+  <!-- Decorative frame -->
+  <rect x="20" y="20" width="560" height="760" rx="22" fill="none" stroke="#FFFDF6" stroke-width="3" opacity="0.5"/>
+</svg>
