@@ -39,7 +39,18 @@ npm start
 ```
 
 للانتقال إلى الدفع الحقيقي عالمياً:
-1. أنشئ حساب Stripe (أو PayPal / Checkout.com / PayTabs حسب بلد التأسيس).
-2. ضع `STRIPE_SECRET_KEY` و `STRIPE_WEBHOOK_SECRET` داخل `server/.env`.
-3. فعّل `STRIPE_WEBHOOK_SECRET` على المسار `/api/webhooks/stripe` لحدث `payment_intent.succeeded`.
-4. ارفع الواجهة على Cloudflare Pages / Vercel / Netlify مع نطاق مخصص (Custom Domain) وSSL تلقائي.
+1. ارفع مجلد `server/` على **Render** (باستخدام ملف `render.yaml` الجاهز) أو **Railway / VPS** (باستخدام `server/Dockerfile`).
+2. ضع `STRIPE_SECRET_KEY` و `STRIPE_WEBHOOK_SECRET` داخل متغيرات البيئة في منصة الاستضافة (ولا تضعها أبداً داخل GitHub أو الواجهة الأمامية).
+3. فعّل Webhook في Stripe على المسار `/api/webhooks/stripe` لحدث `payment_intent.succeeded`.
+4. ضع رابط الخادم المنشور داخل `window.NOORANA_CONFIG.apiBaseUrl` في `index.html`.
+5. **خيارات إضافية لمقيمين في الجزائر**: إذا لم يتوفر حساب Stripe مباشر، يمكنك استخدام **Paddle / Lemon Squeezy** (كتاجر مسجّل عالمي لبطاقات Visa/Mastercard) أو شركة مسجلة في بريطانيا/أمريكا لفتح Stripe، مع إمكانية إضافة **Chargily Pay** لدعم بطاقات `CIB / Edahabia` محلياً.
+
+## ربط نطاق خاص (Custom Domain) مع GitHub Pages
+1. اشترِ نطاقاً (مثل `nooranabooks.com`) من Cloudflare أو Namecheap.
+2. أضف سجلات `A` التالية لربط النطاق الجذري:
+   - `185.199.108.153`
+   - `185.199.109.153`
+   - `185.199.110.153`
+   - `185.199.111.153`
+3. أضف سجل `CNAME` للاسم `www` يشير إلى: `benyekhlef.github.io`.
+4. من إعدادات المستودع في GitHub: **Settings → Pages → Custom domain**، اكتب نطاقك وفعّل **Enforce HTTPS**.

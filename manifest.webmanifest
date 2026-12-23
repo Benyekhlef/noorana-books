@@ -1,0 +1,19 @@
+{
+  "name": "مكتبة نورانا | Noorana Books",
+  "short_name": "Noorana",
+  "description": "Global bilingual digital bookstore for Arabic & international e-books, children's reading stories, and printable coloring books with HD posters.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FFFDF8",
+  "theme_color": "#0E7C7B",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
